@@ -1,0 +1,2956 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Nurtura: gentle maternal information, check-ins and support for before, during and after pregnancy.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2228%22 fill=%22%233A1F47%22/><path d=%22M50 80 C22 62,14 42,28 28 C37 19,47 24,50 34 C53 24,63 19,72 28 C86 42,78 62,50 80Z%22 fill=%22%23F4977E%22/><path d=%22M50 34 C50 16,66 10,78 13 C75 28,63 34,50 34Z%22 fill=%22%2377AD91%22/></svg>">
+<title>Nurtura – Maternal Support, Guidance, and Care</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Fraunces:opsz,wght,SOFT@9..144,600..800,0..100&display=swap" rel="stylesheet">
+<style>
+:root {
+  --plum: #3A1F47;
+  --plum-soft: #593B67;
+  --cream: #FFF9F0;
+  --warm-sand: #F7EDE0;
+  --card: #FFFDF9;
+  --peach: #F9B8A3;
+  --peach-deep: #E57F63;
+  --apricot: #FCE1B6;
+  --sage: #D4E8D4;
+  --sage-deep: #347054;
+  --blush: #FADBE2;
+  --berry: #A82856;
+  --lavender: #E5DFF8;
+  --gold: #F5C96B;
+  --tx: #3A1F47;
+  --mut: #674D72;
+  --r: 22px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
+}
+
+body {
+  background: var(--cream);
+  color: var(--tx);
+  font: 400 16px/1.65 'Figtree', system-ui, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  border: 0;
+  background: none;
+}
+
+:focus-visible {
+  outline: 3px solid #6C5CD6;
+  outline-offset: 2px;
+}
+
+h1, h2, h3, .logo {
+  font-family: 'Fraunces', Georgia, serif;
+  font-variation-settings: 'SOFT' 100;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+h1 {
+  font-size: clamp(2.5rem, 6.2vw, 4.4rem);
+  line-height: 1.03;
+}
+
+h2 {
+  font-size: clamp(1.85rem, 4.4vw, 2.75rem);
+  line-height: 1.08;
+  margin-bottom: 10px;
+}
+
+h3 {
+  font-size: 1.22rem;
+  line-height: 1.25;
+}
+
+.wrap {
+  max-width: 1060px;
+  margin: auto;
+  padding: 0 22px;
+}
+
+.sub {
+  color: var(--mut);
+  max-width: 620px;
+  margin-bottom: 30px;
+  font-size: 1.04rem;
+}
+
+.hint {
+  font-size: 0.88rem;
+  color: var(--mut);
+  margin-top: 14px;
+  line-height: 1.5;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--warm-sand);
+  color: var(--plum);
+  border: 1.5px solid var(--plum);
+  font-size: 0.84rem;
+  font-weight: 700;
+  padding: 5px 14px;
+  border-radius: 999px;
+  margin-bottom: 16px;
+}
+
+#journey .eyebrow, #checkin .eyebrow {
+  background: rgba(255, 249, 240, 0.14);
+  color: var(--cream);
+  border-color: rgba(255, 249, 240, 0.4);
+}
+
+/* Cards & Buttons */
+.card {
+  background: var(--card);
+  border: 1.5px solid var(--plum);
+  box-shadow: 0 6px 0 rgba(58, 31, 71, 0.12), 4px 5px 0 var(--plum);
+  border-radius: var(--r);
+  padding: 26px;
+}
+
+.card-calm {
+  box-shadow: 0 10px 28px rgba(58, 31, 71, 0.07);
+}
+
+.btn, .pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: 999px;
+  border: 1.5px solid var(--plum);
+  box-shadow: 3px 3px 0 var(--plum);
+  color: var(--plum);
+  background: var(--card);
+  font-weight: 700;
+  transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
+}
+
+.btn.v { background: var(--sage); }
+.btn.s, .pill { background: var(--peach); }
+.btn.dark { background: var(--plum); color: var(--cream); }
+
+.btn:hover, .pill:hover {
+  transform: translate(-1.5px, -1.5px);
+  box-shadow: 4.5px 4.5px 0 var(--plum);
+}
+
+.btn:active, .pill:active {
+  transform: translate(2px, 2px);
+  box-shadow: 0 0 0 var(--plum);
+}
+
+.btn-sm {
+  min-height: 38px;
+  padding: 0 15px;
+  font-size: 0.85rem;
+}
+
+/* Navigation */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(255, 249, 240, 0.94);
+  backdrop-filter: blur(10px);
+  border-bottom: 1.5px solid var(--plum);
+}
+
+nav .wrap {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 68px;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.32rem;
+  margin-right: auto;
+}
+
+.logo b {
+  color: var(--berry);
+}
+
+.links {
+  display: flex;
+  gap: 20px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--mut);
+}
+
+.links a:hover {
+  color: var(--plum);
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+.qe {
+  background: #fff;
+  border: 1.5px solid var(--plum);
+  min-height: 38px;
+  padding: 0 14px;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.pill {
+  min-height: 38px;
+  padding: 0 16px;
+  font-size: 0.84rem;
+}
+
+#menu {
+  display: none;
+}
+
+@media (max-width: 880px) {
+  #menu { display: inline-flex; }
+  .links { display: none; }
+  .links.open {
+    display: flex;
+    position: absolute;
+    top: 68px;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: 0;
+    background: var(--cream);
+    border-bottom: 1.5px solid var(--plum);
+    padding: 8px 22px 16px;
+    box-shadow: 0 12px 24px rgba(58, 31, 71, 0.1);
+  }
+  .links.open a {
+    padding: 12px 0;
+    font-size: 1.02rem;
+    border-bottom: 1px dashed rgba(58, 31, 71, 0.18);
+  }
+  .links.open a:last-child { border-bottom: 0; }
+}
+
+@media (max-width: 560px) {
+  nav .pill { display: none; }
+  nav .wrap { gap: 8px; }
+}
+
+/* Section Rhythm: Balanced Pauses & Botanical Surfaces */
+section {
+  position: relative;
+  padding: 80px 0;
+}
+
+.wave-top::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -18px;
+  height: 19px;
+  background: inherit;
+  -webkit-mask: radial-gradient(24px 20px at 50% 100%, #000 98%, #0000) 0 0 / 48px 19px repeat-x;
+  mask: radial-gradient(24px 20px at 50% 100%, #000 98%, #0000) 0 0 / 48px 19px repeat-x;
+}
+
+.hero {
+  background: linear-gradient(165deg, color-mix(in srgb, var(--apricot) 35%, #fff) 0%, color-mix(in srgb, var(--peach) 30%, #fff) 55%, color-mix(in srgb, var(--blush) 70%, #fff) 100%);
+  padding: 64px 0 84px;
+  border-bottom: 1.5px solid var(--plum);
+}
+
+.hero .wrap {
+  display: grid;
+  grid-template-columns: 1.18fr 0.82fr;
+  gap: 36px;
+  align-items: center;
+}
+
+.hero .sub {
+  margin: 18px 0 28px;
+  color: var(--plum);
+  font-size: 1.12rem;
+}
+
+.row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* Custom Botanical Artwork Container in Hero */
+.botanical-collage {
+  position: relative;
+  width: 100%;
+  max-width: 390px;
+  margin: auto;
+  aspect-ratio: 1 / 1;
+}
+
+.botanical-collage svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+
+@media (max-width: 780px) {
+  .hero .wrap { grid-template-columns: 1fr; }
+  .botanical-collage { max-width: 290px; }
+}
+
+/* Paced Surface Alternation */
+#urgent { background: var(--cream); padding: 48px 0; }
+#journey { background: var(--sage-deep); }
+#stage-workspace { background: var(--warm-sand); }
+#chat { background: var(--cream); }
+#checkin { background: var(--plum); }
+#needs { background: var(--sage); }
+#support-circle { background: var(--cream); }
+#doctor-notes { background: var(--apricot); }
+#community { background: var(--lavender); }
+#resources { background: var(--cream); }
+
+#journey .wrap > h2,
+#journey .wrap > .sub,
+#journey .wrap > .hint,
+#checkin .wrap > h2,
+#checkin .wrap > .sub {
+  color: var(--cream);
+}
+
+#urgent .card {
+  border-color: var(--berry);
+  box-shadow: 0 8px 24px rgba(168, 40, 86, 0.08);
+  background: #FFFDFC;
+}
+
+#urgent ul {
+  padding-left: 20px;
+  margin: 8px 0 14px;
+}
+
+#urgent li {
+  padding: 3px 0;
+}
+
+.grid2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+}
+
+@media (max-width: 760px) {
+  .grid2 { grid-template-columns: 1fr; }
+}
+
+@media (min-width: 760px) {
+  #journey .grid2 { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* Stage Selector Cards with Custom Botanical Illustrations */
+.stage {
+  text-align: center;
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 260px;
+  padding: 32px 24px;
+  color: var(--plum);
+  border: 1.5px solid var(--plum);
+  box-shadow: 4px 6px 0 var(--plum);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.stage:nth-child(1) {
+  background: color-mix(in srgb, var(--gold) 30%, #fff);
+  border-radius: 34px 22px 34px 22px;
+}
+.stage:nth-child(2) {
+  background: color-mix(in srgb, var(--peach) 60%, #fff);
+  border-radius: 22px 34px 22px 34px;
+}
+.stage:nth-child(3) {
+  background: color-mix(in srgb, var(--blush) 90%, #fff);
+  border-radius: 34px 22px 34px 22px;
+}
+
+.stage:hover {
+  transform: translateY(-4px);
+  box-shadow: 6px 9px 0 var(--plum);
+}
+
+.stage.sel {
+  box-shadow: 0 0 0 4px var(--gold), 6px 8px 0 4px var(--plum);
+}
+
+.illus-badge {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1.5px solid var(--plum);
+  display: grid;
+  place-items: center;
+  margin-bottom: 14px;
+}
+
+.illus-badge svg {
+  width: 40px;
+  height: 40px;
+}
+
+/* Stage Workspace */
+.badge {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  background: var(--sage);
+  color: var(--sage-deep);
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 6px 13px;
+  border-radius: 999px;
+  border: 1.5px solid var(--plum);
+  margin-top: 12px;
+}
+
+.milestone-visual {
+  width: 150px;
+  height: 150px;
+  margin: 6px auto 14px;
+  border-radius: 50%;
+  background: var(--warm-sand);
+  border: 1.5px solid var(--plum);
+  display: grid;
+  place-items: center;
+}
+
+.milestone-visual svg {
+  width: 104px;
+  height: 104px;
+}
+.wk-slider { margin: 4px 0 2px; }
+.wk-slider input[type="range"] { width: 100%; height: 36px; accent-color: var(--berry); }
+.wk-scale { display: flex; justify-content: space-between; font-size: .78rem; font-weight: 700; color: var(--mut); }
+.wk-you { display: inline-block; margin-top: 6px; padding: 2px 12px; border-radius: 999px; border: 1.5px solid var(--plum); background: var(--gold); font-weight: 700; font-size: .85rem; }
+.wk-you[hidden] { display: none; }
+.fK { fill: var(--plum); }
+
+.checklist-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 14px;
+  background: var(--cream);
+  border: 1.5px solid var(--plum);
+  border-radius: 14px;
+  margin-bottom: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.checklist-item input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--sage-deep);
+}
+
+.checklist-item.done span {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
+.appt-box {
+  background: var(--cream);
+  border: 1.5px dashed var(--plum);
+  border-radius: 14px;
+  padding: 14px;
+  margin: 12px 0;
+}
+
+/* Inputs & Selects */
+label {
+  display: block;
+  font-weight: 700;
+  font-size: 0.9rem;
+  margin: 12px 0 6px;
+}
+
+input[type="text"],
+input[type="search"],
+input[type="date"],
+select,
+textarea {
+  width: 100%;
+  min-height: 46px;
+  border: 1.5px solid var(--plum);
+  border-radius: 13px;
+  padding: 10px 14px;
+  font: inherit;
+  background: #fff;
+  color: var(--tx);
+  margin-bottom: 12px;
+}
+
+/* Chat */
+.chatlog {
+  min-height: 140px;
+  max-height: 320px;
+  overflow-y: auto;
+  margin-bottom: 14px;
+  padding-right: 4px;
+}
+
+.chatbubble {
+  margin: 10px 0;
+  padding: 12px 16px;
+  background: var(--warm-sand);
+  border: 1.5px solid var(--plum);
+  border-radius: 18px 18px 18px 4px;
+  max-width: 88%;
+  line-height: 1.55;
+}
+
+.chatbubble.user {
+  background: var(--plum);
+  color: var(--cream);
+  margin-left: auto;
+  border-radius: 18px 18px 4px 18px;
+}
+
+.chips {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.chip {
+  background: #fff;
+  border: 1.5px solid var(--plum);
+  min-height: 40px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.87rem;
+  font-weight: 600;
+  transition: transform 0.14s, background 0.14s;
+}
+
+.chip:hover {
+  background: var(--apricot);
+  transform: translateY(-1.5px);
+}
+
+/* Check-in Wizard */
+.steps {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 22px;
+}
+
+.steps i {
+  flex: 1;
+  height: 7px;
+  border-radius: 9px;
+  background: #E9DED5;
+  border: 1px solid var(--plum);
+  transition: background 0.3s;
+}
+
+.steps i.on {
+  background: var(--sage-deep);
+}
+
+.pane {
+  display: none;
+  animation: fadeIn 0.28s ease;
+}
+
+.pane.show {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateX(10px); }
+  to { opacity: 1; transform: none; }
+}
+
+.opt {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  text-align: left;
+  background: var(--cream);
+  border: 1.5px solid var(--plum);
+  border-radius: 14px;
+  padding: 13px 16px;
+  margin-bottom: 10px;
+  min-height: 52px;
+  font-weight: 600;
+  transition: background 0.14s;
+}
+
+.opt:hover {
+  background: var(--apricot);
+}
+
+.opt.on {
+  background: var(--sage);
+  box-shadow: 2.5px 2.5px 0 var(--plum);
+  font-weight: 700;
+}
+
+.mood-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1.5px solid var(--plum);
+  flex-shrink: 0;
+}
+
+.alertbox {
+  background: #FFF1F4;
+  border: 1.5px solid var(--berry);
+  border-radius: 14px;
+  padding: 14px 16px;
+  margin: 12px 0;
+  line-height: 1.5;
+}
+
+.alertbox a {
+  text-decoration: underline;
+  font-weight: 700;
+  color: var(--berry);
+}
+
+/* Needs Map */
+.needs-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin: 22px 0;
+}
+
+@media (max-width: 850px) {
+  .needs-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 480px) {
+  .needs-grid { gap: 10px; }
+}
+
+.need-card {
+  min-height: 185px;
+  padding: 22px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 8px;
+  border: 1.5px solid var(--plum);
+  box-shadow: 4px 5px 0 var(--plum);
+  color: var(--plum);
+  border-radius: 26px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.need-card svg {
+  width: 44px;
+  height: 44px;
+}
+
+.need-card b {
+  font: 700 1.18rem 'Fraunces', serif;
+}
+
+.need-card small {
+  line-height: 1.38;
+  color: var(--tx);
+  font-size: 0.88rem;
+}
+
+.need-body { background: color-mix(in srgb, var(--peach) 65%, #fff); }
+.need-mind { background: var(--lavender); }
+.need-people { background: var(--apricot); }
+.need-journey { background: color-mix(in srgb, var(--sage) 70%, #fff); }
+
+.need-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 5px 7px 0 var(--plum);
+}
+
+.need-card.active {
+  box-shadow: 0 0 0 3.5px var(--gold), 5px 6px 0 3.5px var(--plum);
+}
+
+.need-result {
+  background: var(--card);
+  border: 1.5px solid var(--plum);
+  border-radius: var(--r);
+  padding: 24px;
+  box-shadow: 0 10px 28px rgba(58, 31, 71, 0.07);
+}
+
+.need-result h3 { margin-bottom: 6px; }
+.need-result .need-tip { margin: 0 0 18px; max-width: 62ch; color: var(--mut); font-weight: 500; }
+
+.dest-list {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+}
+
+.dest {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 100%;
+  padding: 14px 16px;
+  background: #fff;
+  border: 1.5px solid var(--plum);
+  border-radius: 16px;
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+
+.dest:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 var(--plum);
+}
+
+.dest-text { flex: 1; min-width: 0; line-height: 1.35; }
+.dest-text b { display: block; font-size: 0.98rem; }
+.dest-text span { display: block; font-size: 0.86rem; color: var(--mut); font-weight: 500; margin-top: 2px; }
+
+.dest-where {
+  flex: none;
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--warm-sand);
+  border: 1px solid rgba(58, 31, 71, 0.35);
+  white-space: nowrap;
+}
+
+.dest.is-call { border-color: var(--berry); }
+.dest.is-call .dest-where { background: #FFF0F3; border-color: var(--berry); color: var(--berry); }
+
+@media (max-width: 480px) {
+  .dest { flex-wrap: wrap; }
+  .dest-where { order: -1; }
+}
+
+/* Nav: clearer "you are here" */
+.links a[aria-current="page"] {
+  background: var(--sage);
+  color: var(--plum);
+  text-decoration: none;
+  border-radius: 999px;
+  padding: 6px 14px;
+  box-shadow: inset 0 0 0 1.5px var(--plum);
+}
+.links a { padding: 6px 12px; border-radius: 999px; }
+.links a:hover { background: var(--warm-sand); text-decoration: none; }
+@media (min-width: 1021px) { .links, .links.open { gap: 4px; } .links.open a { padding: 6px 12px; } }
+@media (max-width: 1020px) {
+  .links.open a[aria-current="page"] { background: var(--sage); padding: 12px 14px; }
+  .links.open a { border-radius: 12px; }
+}
+
+
+/* Helper & Question Lists */
+.helper-list {
+  padding-left: 20px;
+  margin-top: 14px;
+}
+
+.helper-list li {
+  padding: 8px 0;
+  border-bottom: 1px dashed rgba(58, 31, 71, 0.25);
+}
+
+.helper-list button {
+  margin-left: 8px;
+  color: var(--berry);
+  background: #FFF0F3;
+  border: 1.5px solid var(--plum);
+  border-radius: 99px;
+  padding: 3px 10px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+/* Community */
+.circle-tabs {
+  display: flex;
+  gap: 9px;
+  flex-wrap: wrap;
+  margin: 20px 0;
+}
+
+.circle-tab {
+  background: #fff;
+  border: 1.5px solid var(--plum);
+  padding: 9px 16px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.circle-tab.active {
+  background: var(--plum);
+  color: var(--cream);
+}
+
+.community-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+@media (max-width: 850px) {
+  .community-grid { grid-template-columns: 1fr; }
+}
+
+.community-post {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.post-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  color: var(--mut);
+  margin-bottom: 14px;
+}
+
+.post-meta span {
+  background: var(--warm-sand);
+  border: 1px solid var(--plum);
+  border-radius: 99px;
+  padding: 2px 9px;
+  font-weight: 700;
+}
+
+.support-reaction {
+  align-self: flex-start;
+  margin-top: 16px;
+  background: var(--blush);
+  color: var(--berry);
+  border: 1.5px solid var(--plum);
+  border-radius: 99px;
+  padding: 7px 14px;
+  font-weight: 700;
+  font-size: 0.88rem;
+}
+
+.support-reaction span {
+  margin-left: 6px;
+}
+
+.community-compose {
+  margin-top: 22px;
+  background: var(--card);
+  border: 1.5px dashed var(--plum);
+}
+
+.safety-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-weight: 600;
+  margin: 14px 0;
+}
+
+.safety-check input {
+  margin-top: 4px;
+  width: 18px;
+  height: 18px;
+  accent-color: var(--plum);
+}
+
+.safety-panel {
+  margin-top: 18px;
+  padding: 22px;
+  border-radius: 20px;
+  background: rgba(255, 253, 249, 0.85);
+  border: 1.5px solid var(--plum);
+}
+
+.safety-points {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+.safety-points span {
+  background: #fff;
+  border: 1.5px solid var(--plum);
+  border-radius: 99px;
+  padding: 5px 12px;
+  font-size: 0.83rem;
+  font-weight: 600;
+}
+
+/* Resources & Bento */
+.bento {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin: 20px 0;
+}
+
+@media (max-width: 900px) {
+  .bento { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 520px) {
+  .bento { grid-template-columns: 1fr; }
+}
+
+.hl {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 155px;
+}
+
+.hl:nth-child(1) { background: color-mix(in srgb, var(--gold) 30%, #fff); }
+.hl:nth-child(2) { background: var(--sage); }
+.hl:nth-child(3) { background: var(--blush); }
+.hl:nth-child(4) { background: var(--lavender); }
+
+.hl span {
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+.hl a {
+  text-align: center;
+  line-height: 40px;
+  background: var(--plum);
+  color: var(--cream);
+  font-weight: 700;
+  font-size: 0.9rem;
+  border-radius: 999px;
+}
+
+details {
+  background: var(--card);
+  border: 1.5px solid var(--plum);
+  box-shadow: 3px 3px 0 var(--plum);
+  border-radius: 16px;
+  padding: 16px 20px;
+  margin-bottom: 12px;
+}
+
+summary {
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+summary::after {
+  content: "+";
+  color: var(--plum);
+  font-size: 1.35rem;
+  line-height: 1;
+}
+
+details[open] summary::after {
+  content: "−";
+}
+
+details p {
+  color: var(--mut);
+  margin-top: 10px;
+}
+
+/* Footer */
+footer {
+  background: var(--plum);
+  color: #E9D9F0;
+  padding: 48px 0 64px;
+  font-size: 0.92rem;
+}
+
+footer b {
+  color: var(--cream);
+}
+
+.ft-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px 48px; }
+.ft-logo { font: 700 1.5rem 'Fraunces', serif; letter-spacing: -0.02em; }
+.ft-brand p { margin: 4px 0 0; max-width: 32ch; }
+nav.ft-links { position: static; z-index: auto; background: none; backdrop-filter: none; border: 0; }
+.ft-links { display: flex; flex-wrap: wrap; gap: 8px 22px; max-width: 520px; font-weight: 600; }
+.ft-links a { color: var(--cream); padding: 4px 0; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 5px; }
+.ft-links a:hover { text-decoration-color: currentColor; }
+.ft-care { margin: 28px 0 24px; padding: 14px 18px; border: 1.5px solid rgba(233, 217, 240, 0.35); border-radius: 14px; }
+.ft-care a { color: var(--cream); font-weight: 700; text-decoration: underline; }
+.ft-data .row { margin-bottom: 14px; }
+.ft-fine { margin: 0; max-width: 70ch; font-size: 0.84rem; opacity: 0.85; line-height: 1.55; }
+footer :focus-visible { outline-color: var(--gold); }
+
+
+/* Hospital bag checklist */
+.bag-progress { font-weight: 700; margin: 0 0 14px; }
+.bag-bar { height: 10px; border: 1.5px solid var(--plum); border-radius: 999px; background: #fff; overflow: hidden; margin: 0 0 18px; }
+.bag-bar > span { display: block; height: 100%; width: 0; background: var(--berry); transition: width .3s; }
+.bag-groups { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); margin-bottom: 18px; }
+.bag-group { border: 1.5px solid var(--plum); border-radius: 16px; padding: 14px 16px 10px; background: #fff; margin: 0; min-width: 0; }
+.bag-group legend { font-weight: 800; padding: 0 8px; }
+.bag-item { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 4px 0; }
+.bag-item input[type="checkbox"] { width: 22px; height: 22px; flex: none; accent-color: var(--berry); }
+.bag-item label { flex: 1; cursor: pointer; }
+.bag-item input:checked + label { text-decoration: line-through; opacity: .65; }
+.bag-item button { min-height: 36px; padding: 0 10px; border: 1.5px solid var(--plum); border-radius: 999px; background: transparent; color: inherit; font: inherit; font-size: .85rem; cursor: pointer; }
+.bag-add { display: flex; gap: 10px; flex-wrap: wrap; align-items: end; margin-bottom: 8px; }
+.bag-add > div { flex: 1 1 200px; }
+.bag-add select, .bag-add input { width: 100%; }
+
+
+#hospital-bag { background: var(--sage); }
+
+
+/* ===== Site themes (colour) ===== */
+html[data-theme="sunset"] {
+  --plum:#4A2218; --plum-soft:#6B3A2A; --cream:#FFF8EE; --warm-sand:#FBEBD8; --card:#FFFDF8;
+  --peach:#F7B08A; --peach-deep:#E0683F; --apricot:#FFD8A0; --sage:#FFE6B0; --sage-deep:#9A3E1E;
+  --blush:#FFD6CC; --berry:#B83A1E; --lavender:#FFE0D0; --gold:#FFC857; --tx:#4A2218; --mut:#7A4A3A;
+}
+html[data-theme="ocean"] {
+  --plum:#12304A; --plum-soft:#2F5470; --cream:#F4FAFD; --warm-sand:#E6F2F8; --card:#FCFEFF;
+  --peach:#BFE3F0; --peach-deep:#2A87B0; --apricot:#D6EEF7; --sage:#CDEBE6; --sage-deep:#1F6B72;
+  --blush:#DCEBFA; --berry:#1F6FA8; --lavender:#DDE4FA; --gold:#F5C96B; --tx:#12304A; --mut:#46657D;
+}
+html[data-theme="blossom"] {
+  --plum:#4A1F3A; --plum-soft:#6B3A58; --cream:#FFF7F9; --warm-sand:#FCEAF0; --card:#FFFDFE;
+  --peach:#F8B4C4; --peach-deep:#E0587E; --apricot:#FFE1D6; --sage:#FADCE6; --sage-deep:#8E2B5A;
+  --blush:#FBD3DF; --berry:#B02A62; --lavender:#EBDDF5; --gold:#F5C96B; --tx:#4A1F3A; --mut:#7A4A66;
+}
+html[data-theme="twilight"] {
+  --plum:#2E2250; --plum-soft:#4B3F78; --cream:#F8F6FF; --warm-sand:#EEEAFB; --card:#FDFCFF;
+  --peach:#D6CCF5; --peach-deep:#7C5CD6; --apricot:#E6E0FA; --sage:#DCE8F8; --sage-deep:#4B3F9A;
+  --blush:#EBD9F5; --berry:#6B3FD0; --lavender:#D9D2F6; --gold:#F5C96B; --tx:#2E2250; --mut:#5A4F82;
+}
+
+/* ===== Site patterns ===== */
+section { --pat-ink: color-mix(in srgb, var(--plum) 9%, transparent); }
+#journey, #checkin { --pat-ink: rgba(255, 255, 255, 0.10); }
+section > .wrap { position: relative; z-index: 1; }
+html[data-pattern]:not([data-pattern="none"]) section::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+html[data-pattern="dots"] section::after { background: radial-gradient(var(--pat-ink) 2px, transparent 2.6px) 0 0 / 24px 24px; }
+html[data-pattern="stripes"] section::after { background: repeating-linear-gradient(135deg, var(--pat-ink) 0 2px, transparent 2px 18px); }
+html[data-pattern="patchwork"] section::after { background: conic-gradient(var(--pat-ink) 25%, transparent 0 50%, var(--pat-ink) 0 75%, transparent 0) 0 0 / 56px 56px; }
+html[data-pattern="petals"] section::after { background: radial-gradient(circle at 50% 100%, var(--pat-ink) 0 12px, transparent 13px) 0 0 / 36px 22px; }
+
+/* ===== Design switcher ===== */
+.design-fab {
+  position: fixed;
+  left: 14px;
+  bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  z-index: 60;
+  min-height: 48px;
+  padding: 0 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--plum);
+  font-weight: 700;
+  border: 1.5px solid var(--plum);
+  box-shadow: 3px 3px 0 var(--plum);
+}
+.design-panel {
+  position: fixed;
+  left: 14px;
+  bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+  z-index: 61;
+  width: min(340px, calc(100vw - 28px));
+  max-height: 70vh;
+  overflow: auto;
+  padding: 16px;
+  border-radius: 18px;
+  background: var(--card);
+  color: var(--plum);
+  border: 1.5px solid var(--plum);
+  box-shadow: 4px 4px 0 var(--plum);
+}
+.design-panel[hidden] { display: none; }
+.design-panel h3 { font-size: 1.05rem; margin: 0 0 4px; }
+.design-panel p { margin: 0 0 10px; font-size: .86rem; color: var(--mut); }
+.design-panel .grp { margin: 12px 0 6px; font-weight: 700; font-size: .9rem; }
+.opt-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.opt {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 14px 0 8px;
+  border: 1.5px solid var(--plum);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--plum);
+  font-size: .9rem;
+}
+.opt[aria-pressed="true"] { outline: 3px solid var(--gold); outline-offset: 2px; font-weight: 700; }
+.opt i { width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid var(--plum); flex: none; }
+.design-panel .reset { margin-top: 14px; min-height: 40px; padding: 0 16px; border: 1.5px solid var(--plum); border-radius: 999px; background: transparent; font-weight: 600; }
+@media (max-width: 560px) {
+  .design-panel { bottom: calc(74px + env(safe-area-inset-bottom, 0px)); }
+}
+
+
+/* Fruit art (follows the chosen colour theme) */
+.k { stroke: var(--plum); stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; }
+.n { fill: none; }
+.th { stroke-width: 1.3; opacity: .5; }
+.sh { fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; opacity: .85; }
+.fP { fill: var(--peach); } .fPL { fill: color-mix(in srgb, var(--peach) 60%, #fff); }
+.fPD { fill: var(--peach-deep); } .fA { fill: var(--apricot); }
+.fS { fill: var(--sage); } .fSL { fill: color-mix(in srgb, var(--sage) 70%, #fff); }
+.fB { fill: var(--blush); } .fG { fill: var(--gold); } .fC { fill: var(--card); }
+.fR { fill: var(--berry); } .fCr { fill: color-mix(in srgb, var(--gold) 30%, #fff); }
+.fLf { fill: #77AD91; } .fBl { fill: #9EA7E5; } .fBd { fill: #7480C9; }
+
+
+.src-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.src-list li { padding: 10px 14px; border: 1.5px solid var(--plum); border-radius: 14px; background: #fff; }
+.src-list a { text-decoration: underline; }
+
+
+/* Pages (one section group at a time) */
+.page[hidden] { display: none; }
+.page > section:first-child::before { display: none; }
+html { scroll-padding-top: 84px; }
+.links a { white-space: nowrap; padding: 6px 2px; }
+.links a[aria-current="page"] { color: var(--plum); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 8px; }
+nav .wrap { flex-wrap: nowrap; }
+nav .qe { white-space: nowrap; }
+.urgent-link { color: var(--berry); }
+@media (min-width: 1021px) {
+  #menu { display: none; }
+  .links, .links.open { display: flex; position: static; flex-direction: row; gap: 22px; padding: 0; background: none; border: 0; box-shadow: none; }
+  .links.open a { padding: 6px 2px; border: 0; font-size: 0.92rem; }
+}
+@media (max-width: 1020px) {
+  #menu { display: inline-flex; }
+  .links { display: none; }
+  .links.open { display: flex; position: absolute; top: 68px; left: 0; right: 0; flex-direction: column; gap: 0; background: var(--cream); border-bottom: 1.5px solid var(--plum); padding: 8px 22px 16px; box-shadow: 0 12px 24px rgba(58, 31, 71, 0.1); }
+  .links.open a { padding: 12px 0; font-size: 1.02rem; border-bottom: 1px dashed rgba(58, 31, 71, 0.18); }
+  .links.open a:last-child { border-bottom: 0; }
+}
+.about-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.about-grid h3 { margin: 0 0 8px; }
+#about { background: var(--warm-sand); }
+
+/* Persistent mobile help button */
+.help-fab { display: none; }
+@media (max-width: 560px) {
+  .help-fab {
+    display: inline-flex;
+    position: fixed;
+    right: 14px;
+    bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+    z-index: 60;
+    min-height: 48px;
+    padding: 0 18px;
+    align-items: center;
+    border-radius: 999px;
+    background: var(--berry);
+    color: #fff;
+    font-weight: 700;
+    border: 1.5px solid var(--plum);
+    box-shadow: 3px 3px 0 var(--plum);
+  }
+  footer { padding-bottom: 96px; }
+}
+.exit-toast {
+  position: fixed;
+  left: 50%;
+  top: 76px;
+  transform: translateX(-50%);
+  z-index: 70;
+  background: var(--plum);
+  color: var(--cream);
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+.ci-q { margin-top: 12px; font-weight: 600; }
+.ci-q .row { margin-top: 8px; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+</style>
+<script>
+try {
+  var _t = JSON.parse(localStorage.getItem('nu_theme')), _p = JSON.parse(localStorage.getItem('nu_pattern'));
+  if (_t) document.documentElement.setAttribute('data-theme', _t);
+  if (_p) document.documentElement.setAttribute('data-pattern', _p);
+} catch (e) {}
+</script>
+</head>
+<body>
+
+<nav aria-label="Primary navigation">
+  <div class="wrap">
+    <a class="logo" href="#page-home">
+      <svg width="24" height="24" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <path class="k fP" d="M16 27 C7 21,4 14,9 9 C12 6,15 8,16 11 C17 8,20 6,23 9 C28 14,25 21,16 27 Z" style="stroke-width:2"/>
+        <path class="k fLf" d="M16 11 C16 5,21 3,25 4 C24 9,20 11,16 11Z" style="stroke-width:1.8"/>
+      </svg>
+      <span>Nur<b>tura</b></span>
+    </a>
+    <div class="links" id="navLinks">
+      <a href="#page-home">Home</a>
+      <a href="#page-journey">My stage</a>
+      <a href="#page-ask">Ask &amp; Check in</a>
+      <a href="#page-support">Support</a>
+      <a href="#page-prepare">Prepare</a>
+      <a href="#page-resources">Resources</a>
+    </div>
+    <a class="qe urgent-link" href="#urgent">Urgent help</a>
+    <button class="qe" id="qe" type="button" aria-label="Discreet exit: leaves this site immediately">↗ Exit</button>
+    <button class="qe" id="menu" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">☰ Menu</button>
+    <a class="pill" href="#chat">Ask us</a>
+  </div>
+</nav>
+
+<a class="help-fab" href="#urgent">Get help now</a>
+<button class="design-fab" id="designBtn" type="button" aria-expanded="false" aria-controls="designPanel">🎨 Design</button>
+<div class="design-panel" id="designPanel" role="group" aria-label="Change the look of this site" hidden>
+  <h3>Make it yours</h3>
+  <p>Pick colours and a background pattern. Saved on this device.</p>
+  <div class="grp" id="themeLbl">Colours</div>
+  <div class="opt-row" aria-labelledby="themeLbl">
+          <button class="opt" type="button" data-theme="garden" aria-pressed="false"><i style="background:linear-gradient(135deg,#D4E8D4 0 33%,#F9B8A3 0 66%,#A82856 0)"></i>Sage</button>
+          <button class="opt" type="button" data-theme="sunset" aria-pressed="false"><i style="background:linear-gradient(135deg,#FFE6B0 0 33%,#F7B08A 0 66%,#B83A1E 0)"></i>Sunset</button>
+          <button class="opt" type="button" data-theme="ocean" aria-pressed="false"><i style="background:linear-gradient(135deg,#CDEBE6 0 33%,#BFE3F0 0 66%,#1F6FA8 0)"></i>Ocean</button>
+          <button class="opt" type="button" data-theme="blossom" aria-pressed="false"><i style="background:linear-gradient(135deg,#FADCE6 0 33%,#F8B4C4 0 66%,#B02A62 0)"></i>Blossom</button>
+          <button class="opt" type="button" data-theme="twilight" aria-pressed="false"><i style="background:linear-gradient(135deg,#DCE8F8 0 33%,#D6CCF5 0 66%,#6B3FD0 0)"></i>Twilight</button>
+  </div>
+  <div class="grp" id="patLbl">Pattern</div>
+  <div class="opt-row" aria-labelledby="patLbl">
+          <button class="opt" type="button" data-pattern="none" aria-pressed="false"><i style="background:#fff"></i>Plain</button>
+          <button class="opt" type="button" data-pattern="dots" aria-pressed="false"><i style="background:radial-gradient(#3A1F47 1.5px,#fff 2px) 0 0/8px 8px"></i>Dots</button>
+          <button class="opt" type="button" data-pattern="stripes" aria-pressed="false"><i style="background:repeating-linear-gradient(135deg,#3A1F47 0 2px,#fff 2px 6px)"></i>Stripes</button>
+          <button class="opt" type="button" data-pattern="patchwork" aria-pressed="false"><i style="background:conic-gradient(#3A1F47 25%,#fff 0 50%,#3A1F47 0 75%,#fff 0) 0 0/14px 14px"></i>Patchwork</button>
+          <button class="opt" type="button" data-pattern="petals" aria-pressed="false"><i style="background:radial-gradient(circle at 50% 100%,#3A1F47 0 4px,#fff 5px) 0 0/10px 8px"></i>Petals</button>
+  </div>
+  <button class="reset" id="designReset" type="button">Back to default</button>
+</div>
+
+<main id="top">
+  <div class="page" id="page-home" data-page="home">
+<!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hcopy">
+        <span class="eyebrow">Gentle support for every stage</span>
+        <h1>A little more care.<br>At every stage.</h1>
+        <p class="sub">From the first quiet plan to life after birth, Nurtura brings your wellbeing, trusted people, and care milestones into one calm, supportive space.</p>
+        <div class="row">
+          <a class="btn v" href="#journey">Explore your support</a>
+          <a class="btn" href="#chat">Talk to Nurtura</a>
+        </div>
+        <p id="status" class="hint" aria-live="polite">You deserve care and support, too.</p>
+      </div>
+
+      <!-- Custom Editorial Botanical Collage (Replaces Emojis) -->
+      <div class="botanical-collage" aria-hidden="true">
+        <svg viewBox="0 0 380 380" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <circle class="k fC" cx="190" cy="196" r="150" style="stroke-dasharray:6 6;stroke-width:2"/>
+  <path class="k n" d="M78 300 C64 258,72 214,96 178"/>
+  <path class="k fLf" transform="translate(78 296) rotate(-100) scale(1)" d="M0 0 C4 -16,24 -16,26 -4 C18 6,6 6,0 0Z"/><path class="k fSL" transform="translate(70 262) rotate(-150) scale(0.9)" d="M0 0 C4 -16,24 -16,26 -4 C18 6,6 6,0 0Z"/><path class="k fLf" transform="translate(80 232) rotate(-110) scale(0.85)" d="M0 0 C4 -16,24 -16,26 -4 C18 6,6 6,0 0Z"/><path class="k fSL" transform="translate(92 200) rotate(-160) scale(0.8)" d="M0 0 C4 -16,24 -16,26 -4 C18 6,6 6,0 0Z"/>
+  <path class="k n" d="M302 300 C316 258,308 214,284 178"/>
+  <path class="k fSL" transform="translate(302 296) rotate(-80) scale(1)" d="M0 0 C4 -16,24 -16,26 -4 C18 6,6 6,0 0Z"/><path class="k fLf" transform="translate(310 262) rotate(-30) scale(0.9)" d="M0 0 C4 -16,24 -16,26 -4 C18 6,6 6,0 0Z"/><path class="k fSL" transform="translate(300 232) rotate(-70) scale(0.85)" d="M0 0 C4 -16,24 -16,26 -4 C18 6,6 6,0 0Z"/><path class="k fLf" transform="translate(288 200) rotate(-20) scale(0.8)" d="M0 0 C4 -16,24 -16,26 -4 C18 6,6 6,0 0Z"/>
+  <!-- feet -->
+  <ellipse class="k" style="fill:#D8A07C" cx="170" cy="344" rx="14" ry="6"/><ellipse class="k" style="fill:#D8A07C" cx="210" cy="344" rx="14" ry="6"/>
+  <!-- neck -->
+  <path class="k" style="fill:#D8A07C" d="M181 126 H199 V154 H181Z"/>
+  <!-- dress -->
+  <path class="k fPD" d="M154 156 C166 148 214 148 226 156 C233 190 246 212 247 242 C248 264 241 284 234 300 L268 338 C226 350 154 350 112 338 L146 300 C139 284 132 264 133 242 C134 212 147 190 154 156 Z"/>
+  <path class="k fP" d="M146 240 C146 298 234 298 234 240 C234 214 146 214 146 240Z" style="stroke-width:1.8"/>
+  <path class="n" d="M150 306 C175 316 205 316 230 306" style="stroke:var(--plum);stroke-width:1.6;opacity:.35"/>
+  <path d="M156 164 C142 188,144 218,170 240" fill="none" stroke="var(--plum)" stroke-width="20" stroke-linecap="round"/><path d="M156 164 C142 188,144 218,170 240" fill="none" stroke="#D8A07C" stroke-width="15" stroke-linecap="round"/><path d="M156 164 C150 176,147 188,148 198" fill="none" stroke="var(--plum)" stroke-width="23" stroke-linecap="round"/><path d="M156 164 C150 176,147 188,148 198" fill="none" stroke="var(--peach-deep)" stroke-width="18" stroke-linecap="round"/><path d="M224 164 C238 188,236 218,210 240" fill="none" stroke="var(--plum)" stroke-width="20" stroke-linecap="round"/><path d="M224 164 C238 188,236 218,210 240" fill="none" stroke="#D8A07C" stroke-width="15" stroke-linecap="round"/><path d="M224 164 C230 176,233 188,232 198" fill="none" stroke="var(--plum)" stroke-width="23" stroke-linecap="round"/><path d="M224 164 C230 176,233 188,232 198" fill="none" stroke="var(--peach-deep)" stroke-width="18" stroke-linecap="round"/>
+  <ellipse class="k" style="fill:#D8A07C" cx="176" cy="243" rx="11" ry="7" transform="rotate(25 176 243)"/>
+  <ellipse class="k" style="fill:#D8A07C" cx="204" cy="243" rx="11" ry="7" transform="rotate(-25 204 243)"/>
+  <!-- head -->
+  <path class="k fK" d="M162 102 C156 64 224 64 218 102 C218 114 214 124 210 130 L170 130 C166 124 162 114 162 102Z"/>
+  <ellipse class="k" style="fill:#D8A07C" cx="190" cy="106" rx="27" ry="31"/>
+  <path class="k fK" d="M162 110 C156 58 224 58 218 110 C216 96 204 88 188 89 C174 90 165 98 162 110Z"/>
+  <circle class="k fK" cx="190" cy="66" r="15"/>
+  <circle class="k fG" cx="206" cy="68" r="6" style="stroke-width:1.8"/>
+  <path class="n" d="M178 108 q5 5 10 0 M192 108 q5 5 10 0 M184 122 q6 5 12 0" style="stroke:var(--plum);stroke-width:2.2;stroke-linecap:round"/>
+  <circle cx="172" cy="116" r="5.5" style="fill:var(--peach-deep);opacity:.45"/><circle cx="208" cy="116" r="5.5" style="fill:var(--peach-deep);opacity:.45"/>
+  <g transform="translate(262,176) rotate(12)"><path class="k fR" d="M0 6 C-10 -2,-6 -10,0 -5 C6 -10,10 -2,0 6Z" style="stroke-width:1.6"/></g>
+  <g transform="translate(118,150) scale(.8) rotate(-10)"><path class="k fR" d="M0 6 C-10 -2,-6 -10,0 -5 C6 -10,10 -2,0 6Z" style="stroke-width:1.6"/></g>
+  <g transform="translate(300,96)"><path class="k fG" d="M0 -9 C1 -3,3 -1,9 0 C3 1,1 3,0 9 C-1 3,-3 1,-9 0 C-3 -1,-1 -3,0 -9Z"/></g>
+  <g transform="translate(70,110) scale(.7)"><path class="k fG" d="M0 -9 C1 -3,3 -1,9 0 C3 1,1 3,0 9 C-1 3,-3 1,-9 0 C-3 -1,-1 -3,0 -9Z"/></g>
+  <g transform="translate(318,330) scale(.8)"><path class="k fG" d="M0 -9 C1 -3,3 -1,9 0 C3 1,1 3,0 9 C-1 3,-3 1,-9 0 C-3 -1,-1 -3,0 -9Z"/></g>
+</svg>
+      </div>
+    </div>
+  </section>
+<!-- URGENT HELP -->
+  <section id="urgent">
+    <div class="wrap">
+      <div class="card card-calm">
+        <span class="eyebrow" style="background:#FFF0F3;border-color:var(--berry);color:var(--berry)">Urgent help</span>
+        <h2>When to get help right away</h2>
+        <div class="grid2">
+          <div>
+            <h3>During pregnancy</h3>
+            <ul>
+              <li>Heavy vaginal bleeding or fluid leaking</li>
+              <li>Severe or constant belly pain</li>
+              <li>Severe headache, blurred vision, or sudden swelling of face or hands</li>
+              <li>Baby moving much less than usual</li>
+              <li>A fit (seizure) or fainting</li>
+            </ul>
+          </div>
+          <div>
+            <h3>After birth</h3>
+            <ul>
+              <li>Soaking a pad in an hour, or large clots</li>
+              <li>Fever or foul-smelling discharge</li>
+              <li>Chest pain or trouble breathing</li>
+              <li>Painful swelling in one leg</li>
+              <li>Thoughts of harming yourself or your baby</li>
+            </ul>
+          </div>
+        </div>
+        <p class="hint" style="margin:0 0 16px">
+          Emergency: <b>112</b> · Ambulance: <b>108</b> (may vary by state) · Free ambulance for pregnant women and newborns: <b>108</b> in Karnataka, or <b>102</b> in many other states · Mental health support (Tele-MANAS): <b>14416</b> · Karnataka health advice line: <b>104</b>. This list is not complete. If something feels wrong, trust your instinct and get help.
+        </p>
+        <p class="hint" style="margin:0 0 16px">
+          <b>If you are not safe at home:</b> Women Helpline <a href="tel:181"><b>181</b></a>. For a child in danger: Childline <a href="tel:1098"><b>1098</b></a>.
+        </p>
+        <p class="hint" style="margin:0 0 16px">
+          <b>Free care near you:</b> your ASHA worker or Anganwadi centre can help with check-ups, iron and folic acid tablets, and vaccines. Government health centres hold free antenatal check-ups on the 9th of every month (PMSMA). Ask about Janani Suraksha Yojana (support for delivery in a health facility) and PMMVY (maternity benefit).
+        </p>
+        <div class="row">
+          <a class="btn s" href="tel:112">Call 112</a>
+          <a class="btn v" href="tel:14416">Call Tele-MANAS 14416</a>
+          <a class="btn" href="tel:181">Women Helpline 181</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  </div>
+  <div class="page" id="page-journey" data-page="journey" hidden>
+<!-- JOURNEY STAGE SELECTOR -->
+  <section id="journey" class="wave-top">
+    <div class="wrap">
+      <span class="eyebrow">Your journey</span>
+      <h2>Where are you on your journey?</h2>
+      <p class="sub">Pick the chapter you’re in to tailor your tools below. You can switch stages whenever you like.</p>
+      <div class="grid2">
+        <button class="card stage" type="button" data-stage="Planning" aria-pressed="false">
+          <div class="illus-badge" aria-hidden="true">
+            <!-- Sprout Illustration -->
+            <svg viewBox="0 0 40 40" fill="none">
+              <path class="k fP" d="M9 35 C12 28,28 28,31 35 Z"/>
+              <path class="k n" d="M20 30 V17"/>
+              <path class="k fLf" d="M20 23 C12 24,9 17,13 12 C19 12,20 18,20 23 Z"/>
+              <path class="k fS" d="M20 18 C28 19,31 12,27 8 C21 8,20 13,20 18 Z"/>
+            </svg>
+          </div>
+          <h3>Preparing for pregnancy</h3>
+          <p class="hint">Explore readiness, questions, health, nutrition and preparation.</p>
+        </button>
+
+        <button class="card stage" type="button" data-stage="Pregnancy" aria-pressed="true">
+          <div class="illus-badge" aria-hidden="true">
+            <!-- Peach Illustration -->
+            <svg viewBox="0 0 40 40" fill="none">
+              <circle class="fK" cx="20" cy="7" r="4.6"/><circle class="k" style="fill:#D8A07C;stroke-width:1.6" cx="20" cy="9" r="4.2"/>
+              <path class="k fPD" d="M15 15 C17 13 23 13 25 15 C27 20 29 25 28 29 C28 32 27 34 26 36 L30 38 L10 38 L14 36 C13 34 12 32 12 29 C11 25 13 20 15 15Z" style="stroke-width:1.8"/>
+              <path class="k fP" d="M13 26 C13 35 27 35 27 26 C27 21 13 21 13 26Z" style="stroke-width:1.5"/>
+            </svg>
+          </div>
+          <h3>During pregnancy</h3>
+          <p class="hint">Follow milestones, understand symptoms and keep track of appointments.</p>
+        </button>
+
+        <button class="card stage" type="button" data-stage="Postpartum" aria-pressed="false">
+          <div class="illus-badge" aria-hidden="true">
+            <!-- Blossom Illustration -->
+            <svg viewBox="0 0 40 40" fill="none">
+              <circle class="fK" cx="15" cy="9" r="4.8"/><circle class="k" style="fill:#D8A07C;stroke-width:1.6" cx="15" cy="11" r="4.2"/>
+              <path class="k fPD" d="M9 38 C8 28 9 21 15 19 C20 21 22 26 22 38Z" style="stroke-width:1.8"/>
+              <ellipse class="k fB" cx="26" cy="27" rx="8" ry="6" transform="rotate(-20 26 27)" style="stroke-width:1.6"/>
+              <circle class="k" style="fill:#D8A07C;stroke-width:1.4" cx="31" cy="23" r="3.3"/>
+            </svg>
+          </div>
+          <h3>After childbirth</h3>
+          <p class="hint">Support recovery, rest, emotions and the transition into motherhood.</p>
+        </button>
+      </div>
+      <p class="hint" id="stageStatus" aria-live="polite">Currently showing: <b>During pregnancy</b>. Tap any card above to switch stages.</p>
+    </div>
+  </section>
+<!-- STAGE-ADAPTIVE WORKSPACE -->
+  <section id="stage-workspace">
+    <div class="wrap">
+      <!-- PLANNING VIEW -->
+      <div class="stage-view" data-view="Planning" hidden>
+        <span class="eyebrow">Preparing for pregnancy · tools</span>
+        <h2>Gentle steps before you begin.</h2>
+        <p class="sub">A personal readiness checklist and appointment planner. Saved only on this device.</p>
+        <div class="grid2">
+          <div class="card card-calm">
+            <h3>Preconception Readiness Checklist</h3>
+            <p class="hint" style="margin-bottom:14px">Tap items to track what you’ve explored or want to discuss with a doctor.</p>
+            <div id="planChecklist"></div>
+            <div class="badge">Educational checklist · Not medical advice</div>
+          </div>
+          <div class="card card-calm" id="apptCardPlanning"></div>
+        </div>
+      </div>
+
+      <!-- PREGNANCY VIEW -->
+      <div class="stage-view" data-view="Pregnancy">
+        <span class="eyebrow">Pregnancy journey · demo</span>
+        <h2>Little milestones, one week at a time.</h2>
+        <p class="sub">A gentle progress view to make the pregnancy journey easier to follow—not a medical measurement.</p>
+        <div class="grid2">
+          <div class="card card-calm" style="text-align:center">
+            <div class="milestone-visual" id="wkVisual" aria-hidden="true"></div>
+            <h3 id="wkTitle">Week 20</h3>
+            <p class="hint" id="wkFruit" style="font-weight:700;margin:0 0 2px">Your baby is about the size of a banana.</p>
+            <span class="wk-you" id="wkYou" hidden>This is your week</span>
+            <div class="wk-slider">
+              <label for="wkSlider">Browse week by week</label>
+              <input type="range" id="wkSlider" min="4" max="40" step="1" value="20" aria-describedby="wkNote">
+              <div class="wk-scale" aria-hidden="true"><span>Week 4</span><span>Week 40</span></div>
+            </div>
+            <label for="dueDate">Your due date (optional)</label>
+            <input type="date" id="dueDate">
+            <p class="hint" id="wkNote">Add your due date and we’ll jump to your week. Or slide to explore. Saved only on this device.</p>
+            <div class="badge">Estimate only, not a medical measurement</div>
+          </div>
+          <div class="card card-calm" id="apptCardPregnancy"></div>
+        </div>
+      </div>
+
+      <!-- POSTPARTUM VIEW -->
+      <div class="stage-view" data-view="Postpartum" hidden>
+        <span class="eyebrow">After childbirth · recovery space</span>
+        <h2>Healing, resting, and finding your rhythm.</h2>
+        <p class="sub">Gentle reminders for the fourth trimester—because your recovery matters just as much as baby’s care.</p>
+        <div class="grid2">
+          <div class="card card-calm">
+            <h3>Postpartum Recovery &amp; Care Check</h3>
+            <p class="hint" style="margin-bottom:14px">Small daily anchors to support physical and emotional healing.</p>
+            <div id="postChecklist"></div>
+            <div class="badge">Take it one hour at a time</div>
+          </div>
+          <div class="card card-calm" id="apptCardPostpartum"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  </div>
+  <div class="page" id="page-ask" data-page="ask" hidden>
+<!-- ASK NURTURA CHAT -->
+  <section id="chat">
+    <div class="wrap" style="max-width:760px">
+      <span class="eyebrow">Ask Nurtura</span>
+      <h2>Curious about something? Ask away.</h2>
+      <p class="sub">Big question or small worry? Pick a prompt or type it out. (This demo uses sample educational replies—not real AI yet.)</p>
+      <div class="card card-calm">
+        <div id="chatlog" class="chatlog" role="log" aria-live="polite">
+          <p class="chatbubble"><b>Nurtura:</b> Hi. What would you like to understand today?</p>
+        </div>
+        <div class="chips">
+          <button class="chip prompt" type="button">What should I know before pregnancy?</button>
+          <button class="chip prompt" type="button">What can recovery after childbirth involve?</button>
+          <button class="chip prompt" type="button">How can I make time for rest?</button>
+          <button class="chip prompt" type="button">What can help with morning sickness?</button>
+        </div>
+        <div style="display:flex;gap:8px">
+          <input id="chatinput" aria-label="Your question" type="text" placeholder="Type your question…" style="margin:0">
+          <button class="btn v" id="sendchat" type="button">Send</button>
+        </div>
+        <p class="hint">For urgent symptoms or medical concerns, contact a qualified healthcare professional or emergency service.</p>
+      </div>
+    </div>
+  </section>
+<!-- EMOTIONAL CHECK-IN -->
+  <section id="checkin" class="wave-top">
+    <div class="wrap" style="max-width:640px">
+      <span class="eyebrow">Emotional wellbeing</span>
+      <h2>How’s your heart doing today?</h2>
+      <p class="sub">No pressure to be “fine.” Take a quiet moment for yourself. This demo doesn’t save your answers.</p>
+      <div class="card" id="form">
+        <div class="steps" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+
+        <!-- Step 1 -->
+        <div class="pane show">
+          <h3 style="margin-bottom:12px">1 · Choose what feels closest</h3>
+          <button class="opt" type="button"><span class="mood-dot" style="background:#77AD91" aria-hidden="true"></span> Good and hopeful</button>
+          <button class="opt" type="button"><span class="mood-dot" style="background:#F5C96B" aria-hidden="true"></span> A little overwhelmed</button>
+          <button class="opt" type="button"><span class="mood-dot" style="background:#9EA7E5" aria-hidden="true"></span> Low or emotionally drained</button>
+          <button class="opt" type="button"><span class="mood-dot" style="background:#F9B8A3" aria-hidden="true"></span> Anxious or worried</button>
+          <button class="opt" type="button" data-crisis><span class="mood-dot" style="background:#A82856" aria-hidden="true"></span> Having thoughts of harming myself or my baby</button>
+          <div id="ciNow" class="alertbox" role="alert" hidden></div>
+          <p id="ciWarn1" class="hint" style="color:var(--berry);font-weight:700" hidden>Please choose an option that feels closest before continuing.</p>
+          <button class="btn v next" type="button" style="width:100%;margin-top:8px">Continue</button>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="pane">
+          <h3 style="margin-bottom:12px">2 · What has been on your mind?</h3>
+          <button class="opt" type="button">My physical recovery</button>
+          <button class="opt" type="button">Sleep, rest or exhaustion</button>
+          <button class="opt" type="button">Changes in mood</button>
+          <button class="opt" type="button">Adjusting to new responsibilities</button>
+          <p id="ciWarn2" class="hint" style="color:var(--berry);font-weight:700" hidden>Please select what has been on your mind to continue.</p>
+          <div class="row" style="margin-top:10px">
+            <button class="btn prev" type="button" style="flex:1">← Back</button>
+            <button class="btn v next" type="button" style="flex:2">Continue</button>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="pane">
+          <h3 style="margin-bottom:12px">3 · What kind of support would help?</h3>
+          <button class="opt on" type="button">Gentle self-care suggestions</button>
+          <button class="opt" type="button">Information and resources</button>
+          <button class="opt" type="button">Encouragement to speak to a professional</button>
+          <div class="row" style="margin-top:10px">
+            <button class="btn prev" type="button" style="flex:1">← Back</button>
+            <button class="btn v next" type="button" style="flex:2">Complete check-in</button>
+          </div>
+        </div>
+
+        <!-- Step 4 (Summary) -->
+        <div class="pane" style="text-align:center">
+          <div class="illus-badge" style="margin:0 auto 12px" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none">
+              <path class="k fP" d="M20 32 C10 25,7 18,12 13 C15 10,19 12,20 15 C21 12,25 10,28 13 C33 18,30 25,20 32 Z"/>
+              <path class="sh" d="M13 18 C13 16,14 15,16 14"/>
+              <path class="k fLf" d="M20 15 C20 9,25 7,28 8 C27 13,23 15,20 15 Z"/>
+            </svg>
+          </div>
+          <h3>Thank you for checking in</h3>
+          <p class="sub" style="margin:8px auto 12px">Your feelings matter. This prototype does not store your answers or assess your mental health.</p>
+          <div id="ciExtra" role="alert" style="text-align:left"></div>
+          <button class="btn" id="resetCheckin" type="button" style="margin-top:14px">Check in again</button>
+        </div>
+
+        <p class="hint">If you feel unsafe or are worried about your health, reach out to a trusted person or qualified professional.</p>
+      </div>
+    </div>
+  </section>
+  </div>
+  <div class="page" id="page-support" data-page="support" hidden>
+<!-- NEEDS MAP -->
+  <section id="needs">
+    <div class="wrap">
+      <span class="eyebrow">Your Nurtura needs map</span>
+      <h2>What could use a little care today?</h2>
+      <p class="sub">Choose an area. Your needs can change from day to day, and that is completely okay.</p>
+      <div class="needs-grid">
+        <button class="need-card need-body" type="button" data-need="My Body" aria-pressed="false">
+          <svg viewBox="0 0 44 44" fill="none" aria-hidden="true">
+            <path d="M22 36 C12 29, 9 21, 14 15 C17 11, 21 13, 22 17 C23 13, 27 11, 30 15 C35 21, 32 29, 22 36 Z" fill="#FFFDF9" stroke="#3A1F47" stroke-width="2.2"/>
+          </svg>
+          <b>My Body</b>
+          <small>Physical changes, symptoms and recovery</small>
+        </button>
+
+        <button class="need-card need-mind" type="button" data-need="My Mind" aria-pressed="false">
+          <svg viewBox="0 0 44 44" fill="none" aria-hidden="true">
+            <circle cx="22" cy="22" r="12" fill="#FFFDF9" stroke="#3A1F47" stroke-width="2.2"/>
+            <path d="M16 23 C18 26, 26 26, 28 23" stroke="#3A1F47" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <b>My Mind</b>
+          <small>Emotions, stress and reassurance</small>
+        </button>
+
+        <button class="need-card need-people" type="button" data-need="My People" aria-pressed="false">
+          <svg viewBox="0 0 44 44" fill="none" aria-hidden="true">
+            <circle cx="17" cy="18" r="5.5" fill="#FFFDF9" stroke="#3A1F47" stroke-width="2"/>
+            <circle cx="28" cy="19" r="4.5" fill="#FFFDF9" stroke="#3A1F47" stroke-width="2"/>
+            <path d="M9 33 C9 27, 25 27, 25 33" fill="#FFFDF9" stroke="#3A1F47" stroke-width="2" stroke-linecap="round"/>
+            <path d="M23 33 C23 28, 35 28, 35 33" stroke="#3A1F47" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <b>My People</b>
+          <small>Family, friends and practical support</small>
+        </button>
+
+        <button class="need-card need-journey" type="button" data-need="My Journey" aria-pressed="false">
+          <svg viewBox="0 0 44 44" fill="none" aria-hidden="true">
+            <circle cx="22" cy="22" r="12" fill="#FFFDF9" stroke="#3A1F47" stroke-width="2.2"/>
+            <polygon points="22,14 25,22 22,30 19,22" fill="#77AD91" stroke="#3A1F47" stroke-width="1.6"/>
+          </svg>
+          <b>My Journey</b>
+          <small>Milestones, appointments and preparation</small>
+        </button>
+      </div>
+      <div class="need-result" id="needResult" aria-live="polite"></div>
+    </div>
+  </section>
+<!-- SUPPORT CIRCLE -->
+  <section id="support-circle">
+    <div class="wrap">
+      <span class="eyebrow">My Support Circle</span>
+      <h2>Let people show up for you.</h2>
+      <p class="sub">Make it easier to ask trusted people for practical help. Saved only on this device; it does not contact anyone.</p>
+      <div class="grid2">
+        <div class="card card-calm">
+          <h3>Add a helping hand</h3>
+          <label for="helperName">Person's nickname</label>
+          <input id="helperName" type="text" placeholder="e.g. Aunty, partner, bestie">
+          <label for="helperTask">What could they help with?</label>
+          <select id="helperTask">
+            <option>Accompany me to an appointment</option>
+            <option>Pick up groceries</option>
+            <option>Help with a meal</option>
+            <option>Take care of a household task</option>
+            <option>Check in with me</option>
+            <option>Give me time to rest</option>
+          </select>
+          <button class="btn v" id="addHelper" type="button">Add to my circle</button>
+          <p class="hint">Only add people you trust. No contact details are requested in this demo.</p>
+        </div>
+        <div class="card card-calm">
+          <h3>My help list</h3>
+          <ul id="helperList" class="helper-list">
+            <li>Your support circle will appear here.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+<!-- COMMUNITY CIRCLES -->
+  <section id="community">
+    <div class="wrap">
+      <span class="eyebrow">Nurtura Circles · community concept</span>
+      <h2>Someone else has been there.</h2>
+      <p class="sub">A gentle, stage-based space to learn from shared experiences—not a place for diagnosis or medical instructions.</p>
+      <div class="circle-tabs" role="group" aria-label="Choose community circle">
+        <button class="circle-tab active" type="button" data-circle="all">All circles</button>
+        <button class="circle-tab" type="button" data-circle="prepare">Preparing</button>
+        <button class="circle-tab" type="button" data-circle="pregnancy">Pregnancy</button>
+        <button class="circle-tab" type="button" data-circle="after">After birth</button>
+      </div>
+      <div class="community-grid" id="communityPosts">
+        <article class="card card-calm community-post" data-circle="pregnancy">
+          <div>
+            <div class="post-meta"><b>Pregnancy Circle</b><span>Sample story</span></div>
+            <h3>BloomingDays</h3>
+            <p style="margin-top:8px">“I felt overwhelmed by how many things I thought I had to figure out at once. Breaking it into one small question at a time helped me feel less alone.”</p>
+          </div>
+          <button class="support-reaction" type="button" data-post="p1" aria-pressed="false">♡ Send support <span>8</span></button>
+        </article>
+        <article class="card card-calm community-post" data-circle="after">
+          <div>
+            <div class="post-meta"><b>After Birth</b><span>Sample story</span></div>
+            <h3>LittleSteps</h3>
+            <p style="margin-top:8px">“Asking someone to take one household task off my plate gave me a little room to rest. I wish I had asked sooner.”</p>
+          </div>
+          <button class="support-reaction" type="button" data-post="p2" aria-pressed="false">♡ Send support <span>12</span></button>
+        </article>
+        <article class="card card-calm community-post" data-circle="prepare">
+          <div>
+            <div class="post-meta"><b>Preparing</b><span>Sample story</span></div>
+            <h3>SunnySide</h3>
+            <p style="margin-top:8px">“I started writing down questions before appointments. It helped me feel more prepared to have a conversation with my doctor.”</p>
+          </div>
+          <button class="support-reaction" type="button" data-post="p3" aria-pressed="false">♡ Send support <span>5</span></button>
+        </article>
+      </div>
+      <div class="community-compose card card-calm">
+        <h3>Share a little of your experience</h3>
+        <p class="hint">Use a nickname. Please don't include names, phone numbers, addresses, hospital IDs, social handles, photos of documents or other identifying details.</p>
+        <label for="communityCircle">Choose a circle</label>
+        <select id="communityCircle">
+          <option value="prepare">Preparing</option>
+          <option value="pregnancy">Pregnancy</option>
+          <option value="after">After birth</option>
+        </select>
+        <label for="communityNickname">Community nickname</label>
+        <input id="communityNickname" type="text" maxlength="24" placeholder="A nickname, not your real name">
+        <label for="communityText">Your experience</label>
+        <textarea id="communityText" rows="4" maxlength="500" placeholder="Share something you learned, felt or wish someone had told you…"></textarea>
+        <label class="safety-check">
+          <input type="checkbox" id="communityAgree">
+          <span>I have checked my post and removed personal or identifying information.</span>
+        </label>
+        <button class="btn s" id="submitCommunity" type="button">Submit for safety review</button>
+        <p id="communityStatus" class="hint" aria-live="polite">Demo only: posts are not published or sent to other people. A real community would require secure accounts, trained human moderators and privacy controls.</p>
+      </div>
+      <div class="safety-panel">
+        <h3>A safer space, by design</h3>
+        <div class="safety-points">
+          <span>Nickname-based participation</span>
+          <span>No direct messages in the first version</span>
+          <span>Report and block tools planned</span>
+          <span>AI-assisted flagging + human review planned</span>
+          <span>No medical diagnosis or prescriptions</span>
+        </div>
+        <p class="hint">Important: this prototype does not provide real moderation, identity verification or a live community. These safeguards must be built and tested before real members can interact.</p>
+      </div>
+    </div>
+  </section>
+  </div>
+  <div class="page" id="page-prepare" data-page="prepare" hidden>
+<!-- ASK MY DOCTOR -->
+  <section id="doctor-notes">
+    <div class="wrap">
+      <span class="eyebrow">Ask My Doctor</span>
+      <h2>Keep the questions you don't want to forget.</h2>
+      <p class="sub">Jot down what you want to discuss at your next appointment. Saved only on this device. Use “Clear my saved data” in the footer to erase it.</p>
+      <div class="card card-calm">
+        <label for="doctorQuestion">Your question for the doctor</label>
+        <textarea id="doctorQuestion" rows="3" placeholder="What have I been wondering about?"></textarea>
+        <button class="btn v" id="addQuestion" type="button">Save question to my list</button>
+        <ul id="questionList" class="helper-list">
+          <li>Your appointment questions will appear here.</li>
+        </ul>
+        <p class="hint">This is a note organiser, not a symptom checker. For urgent or worrying symptoms, contact a healthcare professional promptly.</p>
+      </div>
+    </div>
+  </section>
+<!-- HOSPITAL BAG -->
+  <section id="hospital-bag">
+    <div class="wrap">
+      <span class="eyebrow">Hospital Bag</span>
+      <h2>Pack once, feel ready.</h2>
+      <p class="sub">A starter list of what many families take to the hospital. Tick things off as you pack, and add your own. Saved only on this device. Your hospital may also give you its own list, so check with them.</p>
+      <div class="card card-calm">
+        <p class="bag-progress" id="bagProgress" aria-live="polite">0 of 0 packed</p>
+        <div class="bag-bar" aria-hidden="true"><span id="bagBar"></span></div>
+        <div class="bag-groups" id="bagGroups"></div>
+
+        <div class="bag-add">
+          <div>
+            <label for="bagItem">Add your own item</label>
+            <input id="bagItem" type="text" maxlength="80" placeholder="e.g. Favourite pillow">
+          </div>
+          <div>
+            <label for="bagGroup">Add to</label>
+            <select id="bagGroup">
+              <option value="docs">Documents and money</option>
+              <option value="mom">For me</option>
+              <option value="baby">For baby</option>
+              <option value="partner">For my partner or helper</option>
+            </select>
+          </div>
+          <button class="btn v" id="addBag" type="button">Add to my bag</button>
+        </div>
+        <div class="row">
+          <button class="btn btn-sm" id="resetBag" type="button">Untick everything</button>
+        </div>
+        <p class="hint">General suggestions only. Follow your doctor or hospital’s advice, and keep your documents where someone else can find them. The NHS suggests having it packed at least 3 weeks before your due date.</p>
+      </div>
+    </div>
+  </section>
+  </div>
+  <div class="page" id="page-resources" data-page="resources" hidden>
+<!-- RESOURCES & FAQ -->
+  <section id="resources">
+    <div class="wrap">
+      <span class="eyebrow">Learn &amp; find support</span>
+      <h2>Clear, bite-sized guidance, minus the overwhelm.</h2>
+      <input type="search" id="q" aria-label="Search topics and reminders" placeholder="Search topics and reminders (nutrition, recovery, emotional wellbeing, doctor…)">
+      <p id="searchEmpty" class="hint" hidden>No matching topics or reminders found. Try a broader word like “care”, “doctor”, or “wellbeing”.</p>
+      <div class="bento" id="bento">
+        <div class="card card-calm hl" data-k="pregnancy planning preparation nutrition">
+          <span>Preparing for pregnancy</span>
+          <a href="#journey" data-jump-stage="Planning">Explore</a>
+        </div>
+        <div class="card card-calm hl" data-k="postpartum recovery childbirth rest">
+          <span>Postpartum recovery</span>
+          <a href="#journey" data-jump-stage="Postpartum">Explore</a>
+        </div>
+        <div class="card card-calm hl" data-k="emotional mental wellbeing mood anxiety">
+          <span>Emotional wellbeing</span>
+          <a href="#checkin">Check in</a>
+        </div>
+        <div class="card card-calm hl" data-k="doctor hospital professional support nhp">
+          <span>Professional support</span>
+          <a href="https://www.nhp.gov.in/" target="_blank" rel="noopener">Health portal</a>
+        </div>
+      </div>
+
+      <h3 style="margin:36px 0 14px">A few gentle reminders</h3>
+      <div id="faqList">
+        <details data-k="emotional mental wellbeing mood postpartum pregnancy feelings">
+          <summary>Why does maternal care include emotional wellbeing?</summary>
+          <p>Pregnancy and the period after childbirth can bring emotional as well as physical changes. Your feelings deserve attention and support, too.</p>
+        </details>
+        <details data-k="professional advice doctor symptoms recovery distress urgent emergency">
+          <summary>When should I seek professional advice?</summary>
+          <p>Speak with a qualified healthcare professional if you have symptoms that worry you, questions about recovery, or emotional distress that feels difficult to manage. Seek urgent care for emergencies.</p>
+        </details>
+        <details data-k="replace doctor diagnosis medical care prescription">
+          <summary>Can Nurtura replace a doctor?</summary>
+          <p>No. Nurtura is intended for general education and support. It cannot diagnose, prescribe treatment or replace personalised medical care.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+<!-- SOURCES -->
+  <section id="sources">
+    <div class="wrap">
+      <span class="eyebrow">Sources</span>
+      <h2>Where this information comes from.</h2>
+      <p class="sub">We use government of India sources, the World Health Organization, the US CDC and the UK NHS. Sources last checked on 2 December 2026.</p>
+      <div class="card card-calm">
+        <h3 style="margin:18px 0 6px">Helplines and emergency numbers</h3>
+        <ul class="src-list">
+          <li><a href="https://india.gov.in/directory/helpline" target="_blank" rel="noopener noreferrer"><b>india.gov.in: Helpline directory</b></a><br><span class="hint">112 emergency, 102 National Ambulance Service, 181 Women Helpline, 1098 Child Helpline.</span></li>
+          <li><a href="https://dghs.mohfw.gov.in/national-mental-health-programme.php" target="_blank" rel="noopener noreferrer"><b>Ministry of Health: National Mental Health Programme</b></a><br><span class="hint">Tele-MANAS, 14416 or 1800-891-4416, free and 24 hours.</span></li>
+          <li><a href="https://www.myscheme.gov.in/schemes/whl-181" target="_blank" rel="noopener noreferrer"><b>MyScheme (Government of India): Women Helpline 181</b></a><br><span class="hint">What 181 does and who it connects you with.</span></li>
+          <li><a href="https://www.etvbharat.com/en/state/karnataka-government-on-sunday-launched-state-owned-108-arogya-kavacha-centralised-command-and-control-centre-enn26052503708" target="_blank" rel="noopener noreferrer"><b>ETV Bharat news report (Karnataka)</b></a><br><span class="hint">104 Arogya Sahayavani and 108 Arogya Kavacha, and free transport for pregnant women and infants. A news report on the state government’s announcement, not an official page.</span></li>
+        </ul>
+        <h3 style="margin:18px 0 6px">Free care and schemes in India</h3>
+        <ul class="src-list">
+          <li><a href="https://pmsma.mohfw.gov.in/about-scheme/" target="_blank" rel="noopener noreferrer"><b>PMSMA (Ministry of Health and Family Welfare)</b></a><br><span class="hint">Free antenatal check-up on the 9th of every month.</span></li>
+          <li><a href="https://pib.gov.in/PressReleasePage.aspx?PRID=1843841" target="_blank" rel="noopener noreferrer"><b>PIB: Initiatives for pregnant women</b></a><br><span class="hint">Janani Suraksha Yojana, Janani Shishu Suraksha Karyakram and free transport (102).</span></li>
+          <li><a href="https://pib.gov.in/PressReleasePage.aspx?PRID=1781676" target="_blank" rel="noopener noreferrer"><b>PIB: PMMVY and PMSMA</b></a><br><span class="hint">Pradhan Mantri Matru Vandana Yojana maternity benefit.</span></li>
+          <li><a href="https://pib.gov.in/PressReleasePage.aspx?PRID=1910377" target="_blank" rel="noopener noreferrer"><b>PIB: Anaemia in women and children</b></a><br><span class="hint">Iron and folic acid tablets (Anemia Mukt Bharat) and folic acid before pregnancy.</span></li>
+          <li><a href="https://nhm.gov.in/New_Updates_2018/NHM_Components/RMNCH_MH_Guidelines/Gestational-Diabetes-Mellitus.pdf" target="_blank" rel="noopener noreferrer"><b>National Health Mission: Gestational diabetes guidelines</b></a><br><span class="hint">Testing at the first antenatal visit and again at 24 to 28 weeks.</span></li>
+        </ul>
+        <h3 style="margin:18px 0 6px">Warning signs and wellbeing</h3>
+        <ul class="src-list">
+          <li><a href="https://www.cdc.gov/hearher/maternal-warning-signs/" target="_blank" rel="noopener noreferrer"><b>US CDC: Urgent maternal warning signs</b></a><br><span class="hint">Warning signs in pregnancy and after birth.</span></li>
+          <li><a href="https://www.who.int/vietnam/news/fact-sheets/detail/pre-eclampsia" target="_blank" rel="noopener noreferrer"><b>World Health Organization: Pre-eclampsia</b></a><br><span class="hint">Severe headache, vision changes and swelling.</span></li>
+          <li><a href="https://cdn.who.int/media/docs/default-source/mca-documents/nbh/enc-course/parent-guide/parent-guide-editable-african-13-2019.pdf" target="_blank" rel="noopener noreferrer"><b>World Health Organization: Newborn care parent guide</b></a><br><span class="hint">Newborn danger signs.</span></li>
+          <li><a href="https://www.nhs.uk/mental-health/conditions/post-natal-depression/overview/" target="_blank" rel="noopener noreferrer"><b>NHS: Postnatal depression</b></a><br><span class="hint">Low mood lasting more than two weeks, and when to get help.</span></li>
+          <li><a href="https://www.nhs.uk/pregnancy/related-conditions/common-symptoms/vomiting-and-morning-sickness/" target="_blank" rel="noopener noreferrer"><b>NHS: Vomiting and morning sickness</b></a><br><span class="hint">Self-care tips and when to call a doctor.</span></li>
+          <li><a href="https://www.nhs.uk/conditions/mastitis" target="_blank" rel="noopener noreferrer"><b>NHS: Mastitis</b></a><br><span class="hint">Hot, painful breast with fever, and when to see a doctor.</span></li>
+          <li><a href="https://www.nhs.uk/pregnancy/labour-and-birth/preparing-for-the-birth/pack-your-bag-for-labour/" target="_blank" rel="noopener noreferrer"><b>NHS: Pack your bag for labour</b></a><br><span class="hint">When to pack your hospital bag and what to include.</span></li>
+        </ul>
+        <h3 style="margin:18px 0 6px">Fruit size comparisons</h3>
+        <ul class="src-list">
+          <li><a href="https://www.aces.edu/wp-content/uploads/2019/09/FCS-2098_FromSeedtoMelonCustom_061918_FORM.pdf" target="_blank" rel="noopener noreferrer"><b>Alabama Cooperative Extension: From Seed to Melon</b></a><br><span class="hint">One example of a week-by-week fruit chart.</span></li>
+          <li><a href="https://www.pregnancybirthbaby.org.au/how-big-is-your-baby-infographic" target="_blank" rel="noopener noreferrer"><b>Pregnancy, Birth and Baby (Australian Government)</b></a><br><span class="hint">Another example. Charts differ, so there is no single official list.</span></li>
+        </ul>
+        <p class="hint" style="margin-top:18px">Nurtura is a prototype. Its replies are short summaries of the pages above, not medical advice, and a doctor or midwife has not yet reviewed them. Some guidance comes from outside India (CDC, NHS, WHO), so your local health centre’s advice comes first. The community stories on this page are samples, not real posts.</p>
+      </div>
+    </div>
+  </section>
+  </div>
+</main>
+
+    <!-- ABOUT -->
+  <section id="about">
+    <div class="wrap">
+      <span class="eyebrow">About us</span>
+      <h2>About Nurtura.</h2>
+      <p class="sub">A calm place for the stretch from planning a pregnancy to life after birth.</p>
+      <div class="about-grid">
+        <div class="card card-calm">
+          <h3>What Nurtura is</h3>
+          <p>A gentle companion with simple tools: week-by-week size comparisons, an emotional check-in, a hospital bag list, a support circle and notes for your doctor, plus clear pointers to trusted help.</p>
+        </div>
+        <div class="card card-calm">
+          <h3>What it isn’t</h3>
+          <p>Nurtura gives general education and support. It can’t diagnose, prescribe or replace your doctor, midwife or ASHA worker. If something feels wrong, use <a href="#urgent" style="text-decoration:underline">Urgent help</a> or call 112.</p>
+        </div>
+        <div class="card card-calm">
+          <h3>Your privacy</h3>
+          <p>What you add is saved only on your own device, and the Exit button clears it. The chat is a prototype: its replies are written on this page and your messages aren’t sent anywhere. The page loads its fonts from Google Fonts.</p>
+        </div>
+      </div>
+      <p class="hint" style="margin-top:18px">Nurtura is an early prototype. Its information comes from the <a href="#sources" style="text-decoration:underline">sources listed here</a> and has not yet been reviewed by a doctor or midwife.</p>
+    </div>
+  </section>
+
+
+
+<footer>
+  <div class="wrap">
+    <div class="ft-top">
+      <div class="ft-brand">
+        <b class="ft-logo">Nurtura</b>
+        <p>Gentle, accessible maternal information and support.</p>
+      </div>
+      <nav class="ft-links" aria-label="Footer navigation">
+        <a href="#page-home">Home</a>
+        <a href="#page-journey">My stage</a>
+        <a href="#page-ask">Ask &amp; Check in</a>
+        <a href="#page-support">Support</a>
+        <a href="#page-prepare">Prepare</a>
+        <a href="#page-resources">Resources</a>
+        <a href="#about">About us</a>
+        <a href="#sources">Where this information comes from</a>
+      </nav>
+    </div>
+
+    <p class="ft-care"><b>Not a substitute for medical care.</b> If something feels wrong, call <a href="tel:112">112</a> or go to your nearest health centre.</p>
+
+    <div class="ft-data">
+      <div class="row">
+        <button class="btn v" id="dl" type="button">Download care checklist</button>
+        <button class="btn" id="clearData" type="button">Clear my saved data</button>
+      </div>
+      <p class="ft-fine">Everything you add stays on this device. Exit clears it too. On a shared phone, also clear your browser history. This is a prototype: chat replies are samples, and appointments and milestones are illustrative.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+  const store = {
+    get(k) {
+      try { return JSON.parse(localStorage.getItem('nu_' + k)); }
+      catch { return null; }
+    },
+    set(k, v) {
+      try { localStorage.setItem('nu_' + k, JSON.stringify(v)); }
+      catch {}
+    },
+    clearAll() {
+      try {
+        Object.keys(localStorage)
+          .filter(k => k.startsWith('nu_'))
+          .forEach(k => localStorage.removeItem(k));
+      } catch {}
+    }
+  };
+
+  /* 1. Navigation & Mobile Menu */
+  const menuBtn = $('#menu');
+  const navLinks = $('#navLinks');
+  menuBtn.addEventListener('click', () => {
+    const open = navLinks.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', String(open));
+  });
+  $$('a', navLinks).forEach(a => a.addEventListener('click', () => {
+    navLinks.classList.remove('open');
+    menuBtn.setAttribute('aria-expanded', 'false');
+  }));
+
+  /* Pages: one group of sections at a time, so links never jump up and down the page */
+  const PAGES = $$('.page');
+  const navLinksA = $$('#navLinks a');
+  function showPage(p) {
+    PAGES.forEach(x => { x.hidden = x !== p; });
+    navLinksA.forEach(a => {
+      if (a.getAttribute('href') === '#' + p.id) a.setAttribute('aria-current', 'page');
+      else a.removeAttribute('aria-current');
+    });
+  }
+  function goTo(hash, push = true) {
+    let id = decodeURIComponent((hash || '').replace(/^#/, ''));
+    if (!id || id === 'top') id = 'page-home';
+    const target = document.getElementById(id);
+    if (!target) return;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const page = target.classList.contains('page') ? target : target.closest('.page');
+    if (page) {
+      const changed = page.hidden;
+      showPage(page);
+      if (target === page) {
+        window.scrollTo({ top: 0, behavior: 'auto' });
+      } else {
+        requestAnimationFrame(() => target.scrollIntoView({ behavior: (changed || reduce) ? 'auto' : 'smooth', block: 'start' }));
+      }
+      if (changed) {
+        const h = page.querySelector('h1, h2');
+        if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
+      }
+    } else {
+      target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    }
+    if (push && location.hash !== '#' + id) { try { history.pushState(null, '', '#' + id); } catch {} }
+  }
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a) return;
+    const h = a.getAttribute('href');
+    if (h.length < 2) return;
+    e.preventDefault();
+    goTo(h);
+  });
+  window.addEventListener('popstate', () => goTo(location.hash, false));
+  window.addEventListener('hashchange', () => goTo(location.hash, false));
+
+  /* 2. Discreet Exit */
+  function quickExit() {
+    store.clearAll();
+    document.title = 'Notes';
+    location.replace('https://www.google.com/');
+  }
+  let lastEsc = 0;
+  $('#qe').addEventListener('click', quickExit);
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    if (typeof dPanel !== 'undefined' && !dPanel.hidden) { designClose(true); return; }
+    if (navLinks.classList.contains('open')) {
+      navLinks.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+      menuBtn.focus();
+      return;
+    }
+    if (!/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) {
+      const now = Date.now();
+      if (now - lastEsc < 1200) { quickExit(); return; }
+      lastEsc = now;
+      const t = document.createElement('div');
+      t.className = 'exit-toast';
+      t.setAttribute('role', 'status');
+      t.textContent = 'Press Esc again to exit';
+      document.body.append(t);
+      setTimeout(() => t.remove(), 1200);
+    }
+  });
+
+  /* 3. Stage Selector & Adaptive Stage Workspace */
+  const STAGE_LABELS = {
+    Planning: 'Preparing for pregnancy',
+    Pregnancy: 'During pregnancy',
+    Postpartum: 'After childbirth'
+  };
+
+  function applyStage(st, scroll = false) {
+    if (!STAGE_LABELS[st]) st = 'Pregnancy';
+    $$('.stage').forEach(btn => {
+      const on = btn.dataset.stage === st;
+      btn.classList.toggle('sel', on);
+      btn.setAttribute('aria-pressed', String(on));
+    });
+    $$('.stage-view').forEach(view => {
+      view.hidden = view.dataset.view !== st;
+    });
+    $('#stageStatus').innerHTML = `Currently showing: <b>${STAGE_LABELS[st]}</b>. Tap any card above to switch stages.`;
+    $('#status').textContent = `Showing tools for: ${STAGE_LABELS[st]}.`;
+    store.set('stage', st);
+    if (scroll) {
+      $('#stage-workspace').scrollIntoView({ behavior: 'smooth' });
+    }
+  }
+
+  $$('.stage').forEach(btn => {
+    btn.addEventListener('click', () => applyStage(btn.dataset.stage, true));
+  });
+
+  $$('[data-jump-stage]').forEach(link => {
+    link.addEventListener('click', () => applyStage(link.dataset.jumpStage, false));
+  });
+
+  /* 4. Interactive Checklists */
+  function renderChecklist(containerId, storeKey, items) {
+    const box = $(containerId);
+    const saved = store.get(storeKey) || {};
+    box.innerHTML = '';
+    items.forEach((text, idx) => {
+      const label = document.createElement('label');
+      label.className = 'checklist-item' + (saved[idx] ? ' done' : '');
+      const cb = document.createElement('input');
+      cb.type = 'checkbox';
+      cb.checked = Boolean(saved[idx]);
+      cb.addEventListener('change', () => {
+        saved[idx] = cb.checked;
+        store.set(storeKey, saved);
+        label.classList.toggle('done', cb.checked);
+      });
+      const span = document.createElement('span');
+      span.textContent = text;
+      label.append(cb, span);
+      box.append(label);
+    });
+  }
+
+  renderChecklist('#planChecklist', 'plan_checks', [
+    'Schedule a preconception check-up with a doctor',
+    'Ask about folic acid and prenatal vitamins',
+    'Review current medications and vaccination history',
+    'Note family health history questions to discuss'
+  ]);
+
+  renderChecklist('#postChecklist', 'post_checks', [
+    'Drink water and have a nourishing snack or meal',
+    'Rest when someone trusted can watch the baby',
+    'Check in with physical healing & bleeding changes',
+    'Share how I am feeling emotionally today'
+  ]);
+
+  /* 5. Shared Editable Appointment Card */
+  const APPT_DEFAULTS = {
+    Planning: { title: 'Preconception consultation', prompt: 'What should I know before pregnancy?' },
+    Pregnancy: { title: 'Antenatal check-up', prompt: 'What can help with morning sickness?' },
+    Postpartum: { title: 'Postnatal follow-up visit', prompt: 'What can recovery after childbirth involve?' }
+  };
+
+  function renderApptCards() {
+    const savedAppt = store.get('appt') || { title: '', date: '' };
+    Object.entries(APPT_DEFAULTS).forEach(([stage, cfg]) => {
+      const card = $('#apptCard' + stage);
+      if (!card) return;
+      const displayTitle = savedAppt.title || cfg.title;
+      const displayDate = savedAppt.date
+        ? new Date(savedAppt.date + 'T00:00:00').toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' })
+        : 'No date set yet';
+
+      card.innerHTML = `
+        <h3>Next appointment reminder</h3>
+        <div class="appt-box">
+          <div><b>${displayTitle}</b></div>
+          <div class="hint" style="margin-top:4px">Date: <b>${displayDate}</b> (saved only on this device)</div>
+        </div>
+        <label for="apptTitle_${stage}">Appointment note</label>
+        <input type="text" id="apptTitle_${stage}" placeholder="e.g. ${cfg.title}" value="${savedAppt.title}">
+        <label for="apptDate_${stage}">Appointment date</label>
+        <input type="date" id="apptDate_${stage}" value="${savedAppt.date}">
+        <div class="row">
+          <button class="btn v btn-sm save-appt" type="button" data-stage="${stage}">Save reminder</button>
+          <button class="btn s btn-sm quick-ask" type="button" data-q="${cfg.prompt}">Ask Nurtura a question</button>
+        </div>
+      `;
+    });
+
+    $$('.save-appt').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const st = btn.dataset.stage;
+        const title = $('#apptTitle_' + st).value.trim();
+        const date = $('#apptDate_' + st).value;
+        store.set('appt', { title, date });
+        renderApptCards();
+      });
+    });
+
+    $$('.quick-ask').forEach(btn => {
+      btn.addEventListener('click', () => {
+        goTo('#chat');
+        sendChat(btn.dataset.q);
+      });
+    });
+  }
+  renderApptCards();
+
+  /* 6. Pregnancy week-by-week fruit sizes */
+  const sv = b => `<svg viewBox="0 0 60 60" fill="none">${b}</svg>`;
+  const F = c => `style="fill:${c}"`;
+  const lf = (x, y, r = 0, sc = 1) => `<path class="k fLf" transform="translate(${x} ${y}) rotate(${r}) scale(${sc})" d="M0 0 C2 -8,12 -8,11 -2 C7 2,2 2,0 0Z"/>`;
+  const shine = d => `<path class="sh" d="${d}"/>`;
+  const blob = (items, fill, extra = '') =>
+    items.map(i => `<ellipse class="fK" cx="${i[0]}" cy="${i[1]}" rx="${i[2] + 2.2}" ry="${(i[3] || i[2]) + 2.2}"/>`).join('') +
+    items.map(i => `<ellipse ${fill} cx="${i[0]}" cy="${i[1]}" rx="${i[2]}" ry="${i[3] || i[2]}"/>`).join('') + extra;
+  const ball = (fill, rx, ry, cy = 35) =>
+    `<ellipse class="k" ${fill} cx="30" cy="${cy}" rx="${rx}" ry="${ry}"/>` +
+    `<path class="k n" d="M30 ${cy - ry} C30 ${cy - ry - 4},31 ${cy - ry - 6},33 ${cy - ry - 7}"/>` + lf(31, cy - ry - 3, -20, .85);
+
+  const FRUITS = {
+    poppy: sv(`<circle class="fK" cx="24" cy="35" r="3"/><circle class="fK" cx="33" cy="27" r="3.2"/><circle class="fK" cx="37" cy="37" r="2.8"/>`),
+    sesame: sv(`<path class="k" ${F('#F6EBD0')} transform="rotate(-25 30 30)" d="M30 16 C38 21,40 34,30 44 C20 34,22 21,30 16Z"/><path class="k" ${F('#F6EBD0')} transform="translate(14 12) scale(.5) rotate(40 30 30)" d="M30 16 C38 21,40 34,30 44 C20 34,22 21,30 16Z"/>`),
+    pea: sv(`<circle class="k" ${F('#A8D56A')} cx="30" cy="34" r="13"/>${shine('M22 31 C22 27,25 24,28 23')}<path class="k n" d="M37 24 C44 16,50 22,46 26"/>${lf(30, 22, -30, .8)}`),
+    blueberry: sv(`<circle class="k fBl" cx="30" cy="34" r="16"/><path class="k fBd" d="M30 26 L31.8 30.4 L36.5 30.8 L33 33.8 L34 38.4 L30 36 L26 38.4 L27 33.8 L23.5 30.8 L28.2 30.4 Z"/>${shine('M20 31 C20 27,23 24,27 23')}`),
+    raspberry: sv(blob([[22,34,5],[30,34,5],[38,34,5],[26,28,5],[34,28,5],[26,40,5],[34,40,5],[30,45,4.5],[30,22,4.5]], F('#D8405F')) + lf(30, 20, -30, .8)),
+    grape: sv(`<circle class="k" ${F('#BFE08A')} cx="30" cy="35" r="14"/><path class="k n" d="M30 21 C30 16,33 13,37 12"/>${lf(33, 16, -10, .9)}${shine('M21 33 C21 29,24 26,27 25')}`),
+    kumquat: sv(ball(F('#F6A83C'), 15, 12, 36) + shine('M19 35 C20 31,23 29,26 29')),
+    fig: sv(`<path class="k" ${F('#9A6AAE')} d="M30 14 C34 14,35 20,37 25 C46 32,46 44,38 48 C34 50,26 50,22 48 C14 44,14 32,23 25 C25 20,26 14,30 14Z"/><path class="k n" d="M30 14 C30 10,31 8,33 7"/>${shine('M22 36 C22 32,24 29,27 27')}`),
+    lime: sv(`<ellipse class="k" ${F('#A8D56A')} cx="30" cy="35" rx="17" ry="14"/><ellipse class="k n th" cx="30" cy="35" rx="11" ry="8"/>${lf(31, 22, -20, .85)}${shine('M19 33 C20 29,23 27,26 26')}`),
+    peapod: sv(`<path class="k fLf" d="M8 38 C14 18,40 12,53 20 C50 40,26 50,8 38Z"/><circle class="k" ${F('#C5E4A0')} cx="19" cy="34" r="5.2"/><circle class="k" ${F('#C5E4A0')} cx="29" cy="31" r="5.2"/><circle class="k" ${F('#C5E4A0')} cx="39" cy="29" r="5.2"/><path class="k n" d="M8 38 C5 40,4 42,5 45"/>`),
+    lemon: sv(`<path class="k fG" d="M8 33 C10 33,13 31,15 28 C20 19,40 19,45 28 C47 31,50 33,52 33 C50 33,47 35,45 38 C40 47,20 47,15 38 C13 35,10 33,8 33 Z"/>${lf(30, 21, -10, .95)}${shine('M20 31 C22 28,25 27,28 27')}`),
+    apple: sv(`<path class="k" ${F('#DD5A55')} d="M30 21 C24 15,12 19,13 32 C14 43,22 51,30 48 C38 51,46 43,47 32 C48 19,36 15,30 21Z"/><path class="k n" d="M30 21 C30 16,32 12,35 10"/>${lf(32, 15, -15, .95)}${shine('M19 31 C19 27,21 24,24 23')}`),
+    avocado: sv(`<path class="k fLf" d="M30 9 C20 9,15 26,16 37 C17 47,24 52,30 52 C36 52,43 47,44 37 C45 26,40 9,30 9 Z"/><path class="k fCr" d="M30 15 C23 15,20 28,21 37 C22 44,26 47,30 47 C34 47,38 44,39 37 C40 28,37 15,30 15 Z"/><circle class="k fPD" cx="30" cy="38" r="7.5"/>${shine('M27 36 C27 34,28 33,30 33')}`),
+    pear: sv(`<path class="k" ${F('#C9DE8A')} d="M30 12 C25 12,24 18,26 22 C20 26,16 34,19 42 C22 50,38 50,41 42 C44 34,40 26,34 22 C36 18,35 12,30 12Z"/><path class="k n" d="M30 12 C30 8,32 6,35 5"/>${lf(32, 9, -15, .85)}${shine('M24 38 C24 34,26 31,28 29')}`),
+    pepper: sv(`<path class="k" ${F('#E04B4B')} d="M17 23 C11 29,13 45,21 49 C26 51,34 51,39 49 C47 45,49 29,43 23 C39 21,34 25,30 25 C26 25,21 21,17 23Z"/><path class="k n th" d="M24 27 C22 35,24 43,27 48 M36 27 C38 35,36 43,33 48"/><path class="k fLf" d="M25 18 C27 12,33 12,35 18 Z"/><path class="k n" d="M30 25 V18"/>${shine('M18 32 C18 29,19 27,21 26')}`),
+    mango: sv(`<path class="k fP" d="M20 15 C34 10,47 20,45 34 C43 47,28 52,18 44 C10 37,11 20,20 15 Z"/><path d="M38 19 C44 24,46 31,44 38 C41 32,38 26,38 19 Z" style="fill:var(--peach-deep);opacity:.55"/><path class="k fLf" d="M21 15 C19 7,28 5,33 9 C31 14,25 16,21 15 Z"/>${shine('M18 28 C18 24,20 21,23 20')}`),
+    banana: sv(`<path class="k fG" d="M9 17 C6 38,26 53,53 38 L50 32 C34 41,22 36,18 25 C17 21,17 19,18 14 Z"/><path class="k n" d="M9 17 L12 10"/><circle class="fK" cx="52" cy="37" r="2.2"/>${shine('M15 28 C18 37,26 43,36 43')}`),
+    carrot: sv(`<g transform="rotate(35 30 32)"><path class="k fPD" d="M23 22 C23 19,37 19,37 22 L31.5 54 C31 56,29 56,28.5 54 Z"/><path class="k n th" d="M25 30 H31 M29 38 H35 M28 46 H32"/><path class="k fLf" d="M30 21 C27 12,21 9,18 11 C20 16,25 19,30 21Z"/><path class="k fLf" d="M30 21 C30 11,34 6,38 6 C38 12,35 18,30 21Z"/><path class="k fLf" d="M30 21 C34 14,40 12,43 14 C41 18,36 20,30 21Z"/></g>`),
+    papaya: sv(`<path class="k fPD" d="M30 7 C22 7,18 20,18 32 C18 44,24 53,30 53 C36 53,42 44,42 32 C42 20,38 7,30 7Z"/><path class="k fA" d="M30 15 C25 15,24 26,24 33 C24 41,27 46,30 46 C33 46,36 41,36 33 C36 26,35 15,30 15Z"/><circle class="fK" cx="28" cy="29" r="1.5"/><circle class="fK" cx="32" cy="28" r="1.5"/><circle class="fK" cx="30" cy="34" r="1.5"/><circle class="fK" cx="27" cy="39" r="1.5"/><circle class="fK" cx="33" cy="39" r="1.5"/>`),
+    grapefruit: sv(ball(F('#F4A58E'), 17, 16, 36) + shine('M18 34 C18 29,22 25,26 24')),
+    corn: sv(`<path class="k fLf" d="M22 54 C12 46,12 28,22 20 C21 32,22 44,29 54Z"/><path class="k fLf" d="M38 54 C48 46,48 28,38 20 C39 32,38 44,31 54Z"/><path class="k fG" d="M30 6 C38 8,40 28,38 42 C36 50,24 50,22 42 C20 28,22 8,30 6Z"/><path class="k n th" d="M26 11 V46 M30 8 V48 M34 11 V46 M22 20 H38 M21 28 H39 M21 36 H39"/>`),
+    zucchini: sv(`<g transform="rotate(-35 30 32)"><ellipse class="k" ${F('#6FA86B')} cx="30" cy="32" rx="24" ry="9"/><path class="k n th" d="M12 28 C20 26,40 26,48 28 M12 36 C20 38,40 38,48 36"/><path class="k fLf" d="M53 29 C56 29,58 31,58 32 C58 33,56 35,53 35Z"/></g>`),
+    onion: sv(`<path class="k fLf" d="M26 38 C21 27,21 16,24 7 C29 16,31 28,30 38Z"/><path class="k" ${F('#8DC27A')} d="M30 38 C30 27,35 16,42 10 C42 21,39 31,35 38Z"/><path class="k" ${F('#F3F0E6')} d="M24 37 C21 47,26 52,30 52 C34 52,39 47,36 37Z"/><path class="k n" d="M28 52 V57 M31 52 V57 M34 51 L36 56"/>`),
+    cauliflower: sv(blob([[20,31,9],[31,26,10],[41,32,8.5],[28,38,9],[38,40,7]], 'class="fCr"') + `<path class="k fLf" d="M13 42 C13 52,24 56,30 56 C36 56,47 52,47 42 C41 48,19 48,13 42Z"/>`),
+    eggplant: sv(`<g transform="rotate(20 30 32)"><path class="k" ${F('#7B4B94')} d="M30 16 C40 16,44 28,42 38 C40 48,34 53,28 53 C20 53,16 45,18 35 C20 25,24 16,30 16Z"/><path class="k fLf" d="M21 18 C23 11,37 11,39 18 C35 22,25 22,21 18Z"/><path class="k n" d="M30 13 L31 7"/></g>${shine('M20 38 C20 34,21 31,23 29')}`),
+    butternut: sv(`<path class="k" ${F('#F0B964')} d="M26 9 C22 9,22 20,24 26 C16 30,12 40,18 48 C24 54,38 54,42 46 C46 38,42 30,36 26 C38 20,38 9,34 9Z"/><path class="k n th" d="M30 12 V50 M25 30 C23 38,24 46,27 52 M35 30 C37 38,36 46,33 52"/>`),
+    cabbage: sv(`<circle class="k" ${F('#B5DB8A')} cx="30" cy="33" r="19"/><path class="k n th" d="M30 15 C20 24,20 42,30 51 M30 15 C40 24,40 42,30 51 M13 30 C22 26,38 26,47 30"/>`),
+    coconut: sv(`<circle class="k" ${F('#9A6B45')} cx="30" cy="33" r="19"/><circle class="fK" cx="25" cy="27" r="2.3"/><circle class="fK" cx="34" cy="26" r="2.3"/><circle class="fK" cx="30" cy="34" r="2.3"/>${shine('M17 36 C17 30,20 25,25 22')}`),
+    squash: sv(`<ellipse class="k" ${F('#F4D35E')} cx="30" cy="34" rx="21" ry="16"/><path class="k n th" d="M30 18 V50 M20 20 C15 30,17 40,23 49 M40 20 C45 30,43 40,37 49"/><path class="k n" d="M30 18 L32 11"/>`),
+    pineapple: sv(`<ellipse class="k" ${F('#F2B84B')} cx="30" cy="39" rx="13" ry="16"/><path class="k n th" d="M19 33 L41 51 M17 41 L35 54 M41 33 L19 51 M43 41 L25 54 M30 24 V55"/><path class="k fLf" d="M30 24 C26 16,22 10,24 5 C28 10,30 16,30 24 C30 16,32 10,36 5 C38 10,34 16,30 24Z"/><path class="k fLf" d="M30 24 C22 21,16 17,14 12 C20 12,26 16,30 24Z"/><path class="k fLf" d="M30 24 C38 21,44 17,46 12 C40 12,34 16,30 24Z"/>`),
+    cantaloupe: sv(`<circle class="k fA" cx="30" cy="32" r="17"/><path class="k n th" d="M19 22 L41 42 M17 30 L35 46 M25 17 L45 35 M41 22 L19 42 M43 30 L25 46 M35 17 L15 35"/><path class="k n" d="M30 15 V10"/>${lf(31, 12, -15, .85)}`),
+    honeydew: sv(`<ellipse class="k fSL" cx="30" cy="33" rx="16" ry="18"/><path class="k n" d="M30 15 C30 12,32 10,35 10"/>${lf(31, 12, -10, .85)}${shine('M20 29 C20 24,23 20,27 19')}`),
+    romaine: sv(`<path class="k" ${F('#8DC27A')} d="M30 54 C14 46,12 26,22 12 C32 22,34 40,30 54Z"/><path class="k" ${F('#A7D48C')} d="M30 54 C46 46,48 26,38 12 C28 22,26 40,30 54Z"/><path class="k" ${F('#C5E4A0')} d="M30 54 C22 42,22 22,30 8 C38 22,38 42,30 54Z"/><path class="k n th" d="M30 50 V14"/>`),
+    wintermelon: sv(`<ellipse class="k fSL" cx="30" cy="33" rx="22" ry="16"/><circle cx="20" cy="30" r="1.2" fill="#fff"/><circle cx="28" cy="40" r="1.2" fill="#fff"/><circle cx="38" cy="28" r="1.2" fill="#fff"/><circle cx="42" cy="38" r="1.2" fill="#fff"/><path class="k n" d="M30 17 C30 13,32 11,35 10"/>`),
+    pumpkin: sv(blob([[20,35,10,14],[40,35,10,14],[30,35,10,16]], F('#F08A3C')) + `<path class="k n th" d="M26 21 C23 30,23 40,26 49 M34 21 C37 30,37 40,34 49"/><path class="k n" d="M30 19 C30 14,32 11,35 9"/>`),
+    watermelon: sv(`<ellipse class="k fLf" cx="30" cy="32" rx="22" ry="17"/><path class="n" d="M30 15 C24 23,24 41,30 49 M30 15 C36 23,36 41,30 49 M18 19 C13 27,15 38,21 45 M42 19 C47 27,45 38,39 45" style="stroke:#347054;stroke-width:1.8;stroke-linecap:round"/><path class="k n" d="M30 15 C30 11,32 9,35 9"/>`),
+    sprout: sv(`<path class="k fP" d="M14 51 C18 42,42 42,46 51 Z"/><path class="k n" d="M30 46 V28"/><path class="k fLf" d="M30 36 C19 37,15 27,21 20 C28 20,30 28,30 36 Z"/><path class="k fS" d="M30 29 C41 30,45 20,39 13 C31 13,30 22,30 29 Z"/>`)
+  };
+
+  /* Week → fruit. Sources vary a little; these are common, friendly comparisons. */
+  const WEEKS = {
+    4: ['poppy', 'a poppy seed'], 5: ['sesame', 'a sesame seed'], 6: ['pea', 'a sweet pea'],
+    7: ['blueberry', 'a blueberry'], 8: ['raspberry', 'a raspberry'], 9: ['grape', 'a grape'],
+    10: ['kumquat', 'a kumquat'], 11: ['fig', 'a fig'], 12: ['lime', 'a lime'],
+    13: ['peapod', 'a pea pod'], 14: ['lemon', 'a lemon'], 15: ['apple', 'an apple'],
+    16: ['avocado', 'an avocado'], 17: ['pear', 'a pear'], 18: ['pepper', 'a bell pepper'],
+    19: ['mango', 'a mango'], 20: ['banana', 'a banana'], 21: ['carrot', 'a carrot'],
+    22: ['papaya', 'a papaya'], 23: ['grapefruit', 'a grapefruit'], 24: ['corn', 'an ear of corn'],
+    25: ['zucchini', 'a zucchini'], 26: ['onion', 'a spring onion'], 27: ['cauliflower', 'a cauliflower'],
+    28: ['eggplant', 'an eggplant (brinjal)'], 29: ['butternut', 'a butternut squash'], 30: ['cabbage', 'a cabbage'],
+    31: ['coconut', 'a coconut'], 32: ['squash', 'a spaghetti squash'], 33: ['pineapple', 'a pineapple'],
+    34: ['cantaloupe', 'a cantaloupe'], 35: ['honeydew', 'a honeydew melon'], 36: ['romaine', 'a head of romaine lettuce'],
+    37: ['wintermelon', 'a winter melon'], 38: ['pumpkin', 'a small pumpkin'], 39: ['watermelon', 'a mini watermelon'],
+    40: ['watermelon', 'a watermelon']
+  };
+
+  let myWeek = null;
+  function renderWeek(w) {
+    const f = WEEKS[Math.max(4, Math.min(40, w))];
+    $('#wkVisual').innerHTML = FRUITS[f[0]];
+    $('#wkTitle').textContent = `Week ${w} · Trimester ${w < 14 ? 1 : w < 28 ? 2 : 3}`;
+    $('#wkFruit').textContent = `Your baby is about the size of ${f[1]}.`;
+    $('#wkYou').hidden = myWeek === null || w !== myWeek;
+    $('#wkSlider').value = w;
+    $('#wkSlider').setAttribute('aria-valuetext', `Week ${w}, about the size of ${f[1]}`);
+  }
+
+  function showWeek() {
+    const v = $('#dueDate').value;
+    const n = $('#wkNote');
+    if (!v) {
+      myWeek = null;
+      n.textContent = 'Add your due date and we’ll jump to your week. Or slide to explore. Saved only on this device.';
+      renderWeek(+$('#wkSlider').value);
+      return;
+    }
+    const g = 280 - Math.round((new Date(v + 'T00:00:00') - new Date(new Date().toDateString())) / 864e5);
+    if (g < 0 || g > 294) {
+      myWeek = null;
+      n.textContent = 'That date doesn’t fit a current pregnancy. Your doctor’s dating is what counts.';
+      renderWeek(+$('#wkSlider').value);
+      return;
+    }
+    const w = Math.min(42, Math.floor(g / 7));
+    myWeek = w;
+    renderWeek(Math.max(4, Math.min(40, w)));
+    if (w < 4) $('#wkVisual').innerHTML = FRUITS.sprout;
+    if (w < 4) { $('#wkTitle').textContent = 'Very early · Trimester 1'; $('#wkFruit').textContent = 'Your pregnancy is just beginning.'; }
+    n.textContent = 'A gentle visual comparison. There is no official fruit chart: babies vary, and different sources use slightly different fruits, so this is not a medical measurement. Your doctor’s dating is what counts. See “Where this information comes from” at the bottom of the page.' +
+      (g >= 280 ? ' Your due date has arrived or passed, so stay in close touch with your care team.' : '');
+    store.set('due', v);
+  }
+  $('#wkSlider').addEventListener('input', () => renderWeek(+$('#wkSlider').value));
+  $('#dueDate').addEventListener('change', showWeek);
+  renderWeek(20);
+
+  /* 7. Ask Nurtura Chat */
+  function respond(q) {
+    const s = q.toLowerCase().replace(/[’']/g, "'");
+
+    /* 1. Crisis: self-harm, harm to baby, hopelessness (English + Hinglish) */
+    if (/suicid|kill myself|hurt myself|harm myself|end my life|end it all|want to die|wanna die|self.?harm|don'?t want to (be here|live|exist)|no reason to live|can'?t go on|better off without me|(hurt|harm|kill|drown|smother|throw)\w*\s+(my\s+)?(baby|newborn|child|kid)|marna chahti|mar jana|mar jaana|jeena nahi|khud ko nuksan|aatmahatya|zindagi khatam/.test(s)) {
+      return 'I’m really sorry you’re in this much pain, and I’m glad you said it. You deserve support right now. Please call Tele-MANAS on 14416 or emergency services on 112, or tell someone near you and stay with them. If you are worried about your baby’s safety, hand your baby to someone you trust and get help first. Thoughts like these can happen after childbirth and they are treatable. I can’t help in an emergency, but they can.';
+    }
+
+    /* 2. Unsafe at home */
+    if (/(husband|partner|in.?laws?|family).{0,30}(beat|hit|hurt|abus|threat|force)|(beat|hits?|abus\w*|threaten\w*)\s+me|domestic violence|not safe at home|scared (of|at) (my )?(husband|home|partner)|gharelu hinsa|maarta hai/.test(s)) {
+      return 'I’m sorry this is happening. You deserve to be safe. If you are in danger right now, call 112. The Women Helpline 181 is free and can connect you with help. Please also tell a health worker or someone you trust if you can. You can use the Exit button at the top any time.';
+    }
+
+    /* 3. Pregnancy and postpartum warning signs */
+    if (/\b(bleed\w*|blood|clots?|seizures?|fits?|fainted|fainting|chest pain|chest tightness|calf pain)\b|can'?t breathe|short of breath|trouble breathing|baby (is |has )?(not|stopped|barely)\s*moving|stopped moving|not moving|less movement|moving less|reduced movement|reduced fetal|severe headache|bad headache|headache.{0,40}(vision|swell)|(vision|swell).{0,40}headache|blurred vision|blurry vision|seeing spots|swollen (face|hands?|eyes)|face.{0,12}swell|(feet|legs|hands|face|body)\s+(are|is)\s+(very |suddenly )?(swollen|puffy)|sudden swelling|water broke|waters broke|leaking (fluid|water)|high fever|\bfever\b|foul.?smell\w*|severe (belly|abdominal|stomach) pain|constant (belly|abdominal) pain|khoon|chakkar|bukhar|pet mein dard|tez dard/.test(s)) {
+      return 'This could be a warning sign. Please contact your doctor or hospital right away, or call 112 or 108 in an emergency. Don’t wait for an online answer.';
+    }
+
+    /* 4. Pregnancy loss */
+    if (/miscarr|stillbirth|still birth|lost (my|the) (baby|pregnancy)|baby died|abortion|garbh gir|bachha nahi raha/.test(s)) {
+      return 'I’m so sorry. Whatever happened, your grief is real and you deserve care. Please see a doctor if you have heavy bleeding, fever, or severe pain. It is also fine to ask for emotional support, and Tele-MANAS (14416) is free. There is no right or wrong way to feel, and you did not cause this.';
+    }
+
+    /* 5. Emotional wellbeing (before generic pregnancy answers) */
+    if (/\bsad\b|anxious|anxiety|panic|overwhelm|\bmood\b|depress|\bcry(ing)?\b|lonely|stress|hopeless|empty|numb|udaas|ghabrahat|rona aa/.test(s)) {
+      return 'Thank you for sharing that. Emotional changes can happen during pregnancy and after childbirth, and you do not have to manage difficult feelings alone. Please consider talking with someone you trust and a qualified health or mental-health professional, such as Tele-MANAS (14416), especially if these feelings persist for more than two weeks or become intense.';
+    }
+
+    /* 6. Specific topics */
+    if (/nausea|morning sick|vomit|throw up|ulti|ji machlana/.test(s)) {
+      return 'Morning sickness is very common in early pregnancy. The NHS suggests small, frequent plain meals, a dry biscuit or toast before getting up, drinking plenty of fluids, and trying ginger. Call your doctor or midwife straight away if you can’t keep food or fluids down for 24 hours, have very dark urine or haven’t passed urine for more than 8 hours, or feel severely weak, dizzy or faint. This is general information, not personal medical advice.';
+    }
+    if (/anaemi|anemi|haemoglobin|hemoglobin|\bhb\b|\biron\b|khoon ki kami/.test(s)) {
+      return 'Anaemia (low haemoglobin) is common in pregnancy in India. Under the government’s Anemia Mukt Bharat programme, pregnant women are advised one iron and folic acid tablet daily from the fourth month of pregnancy, for at least 180 days, and for 180 days after delivery. These are free at government health centres. Ask your ASHA worker or doctor to check your haemoglobin and tell you the right dose for you. Feeling very tired, breathless, or looking very pale are good reasons to get checked soon.';
+    }
+    if (/diabet|blood sugar|gestational|\bgdm\b|sugar level/.test(s)) {
+      return 'Gestational diabetes is high blood sugar that starts during pregnancy. India’s national guidelines advise a glucose test (a 75 g glucose drink with a blood test 2 hours later) at your first antenatal visit, repeated at 24 to 28 weeks if the first result is normal. It can often be managed with food choices and movement, and sometimes medicine. Your doctor can tell you when to test and what your targets are. This is general information, not personal medical advice.';
+    }
+    if (/breastfe|breast feed|latch|milk supply|feeding my baby|nipple|doodh/.test(s)) {
+      return 'Breastfeeding takes practice for both of you, and many people need hands-on help at the start. The World Health Organization advises starting within the first hour after birth, with skin-to-skin contact. Painful latching, cracked nipples, or worry about milk supply are good reasons to ask your doctor, nurse, or ASHA worker to watch a feed. If you have a hot, swollen, painful area on your breast with fever or flu-like symptoms, keep feeding, and see a doctor if it isn’t better within 12 to 24 hours, or sooner if you feel very unwell.';
+    }
+    if (/newborn|new born|my baby (is|has|won'?t|isn'?t)|infant|baby.{0,20}(yellow|jaundice|not feeding|not eating|fast breathing|cold|limp)/.test(s)) {
+      return 'Newborn danger signs need a doctor right away. Examples are not feeding well, fast or difficult breathing, fever or a very cold body, very little movement, fits, yellow skin on the palms and soles, or pus or redness around the cord. Please go to a hospital or call 108 or 112 if you see any of these. For everyday questions, your doctor or ASHA worker is the best person to ask.';
+    }
+    if (/\basha\b|anganwadi|janani|pmmvy|pmsma|scheme|yojana|free (check|care|tablet|delivery)|government (hospital|scheme|benefit)/.test(s)) {
+      return 'Your ASHA worker or nearest Anganwadi centre can help with check-ups, iron and folic acid tablets, vaccines, and information about schemes. Government health centres hold free antenatal check-ups on the 9th of each month (Pradhan Mantri Surakshit Matritva Abhiyan). Under Janani Shishu Suraksha Karyakram, every pregnant woman is entitled to free delivery, including caesarean section, in government health institutions, with free transport, medicines and tests. Janani Suraksha Yojana supports delivery in a health facility, and Pradhan Mantri Matru Vandana Yojana (PMMVY) offers a maternity benefit. Eligibility and amounts vary, so please confirm with your local health centre.';
+    }
+    if (/recover|childbirth|postpartum|delivery|c.?section|stitches/.test(s)) {
+      return 'Recovery after childbirth is different for everyone. Rest, follow-up care, nutrition and support from people around you can all matter. If you have heavy bleeding, fever, pain, or symptoms that worry you, contact a healthcare professional promptly.';
+    }
+    if (/\brest\b|sleep|tired|exhaust|fatigue|thakan|neend/.test(s)) {
+      return 'It can be difficult to rest when there is so much to manage. If possible, ask someone you trust to take over one small task, rest when support is available, and bring ongoing exhaustion up at your health check-up. You deserve care as well.';
+    }
+    if (/headache|dizz|\bswollen\b|swelling|puffy/.test(s)) {
+      return 'Headaches, dizziness, and swelling can be harmless, but in pregnancy they can sometimes be signs of high blood pressure. Please tell your doctor or health worker soon, and get care right away if the headache is severe or comes with blurred vision, sudden swelling of the face or hands, or belly pain. This is general information, not personal medical advice.';
+    }
+    if (/pregnan|planning to (get|conceive|try)|trying to conceive|folic|conceive/.test(s)) {
+      return 'If you are pregnant or preparing for pregnancy, it can help to discuss your plans and health history with a healthcare professional. India’s health ministry advises women who may become pregnant to take 400 micrograms of folic acid daily before conception and up to the end of the first trimester. You can also ask about nutrition, medicines, vaccinations and lifestyle habits that are relevant to you. This is general information, not personal medical advice.';
+    }
+    return 'That is a good question to bring to your care team. I can offer general educational information, but I cannot assess symptoms or give a diagnosis. A qualified healthcare professional can help with advice that fits your situation.';
+  }
+
+  function sendChat(value) {
+    const q = value.trim();
+    if (!q) return;
+    const log = $('#chatlog');
+    const you = document.createElement('p');
+    you.className = 'chatbubble user';
+    you.innerHTML = '<b>You:</b> ';
+    you.append(document.createTextNode(q));
+
+    const ans = document.createElement('p');
+    ans.className = 'chatbubble';
+    ans.innerHTML = '<b>Nurtura:</b> ';
+    ans.append(document.createTextNode(respond(q)));
+
+    log.append(you, ans);
+    log.scrollTop = log.scrollHeight;
+    $('#chatinput').value = '';
+  }
+
+  $('#sendchat').addEventListener('click', () => sendChat($('#chatinput').value));
+  $('#chatinput').addEventListener('keydown', e => {
+    if (e.key === 'Enter') sendChat($('#chatinput').value);
+  });
+  $$('.prompt').forEach(b => b.addEventListener('click', () => sendChat(b.textContent)));
+
+  /* 8. Emotional Check-In Wizard */
+  let step = 0;
+  const panes = $$('#form .pane');
+  const bars = $$('#form .steps i');
+
+  const CRISIS_MSG = '<b>You matter, and you don’t have to face this alone.</b> Please call <a href="tel:14416">Tele-MANAS 14416</a> or <a href="tel:112">112</a> now, or tell someone near you and stay with them.';
+  const SUPPORT_MSG = 'It’s okay to feel this way—you don’t have to carry it alone. Talking with someone you trust or calling <a href="tel:14416">Tele-MANAS (14416)</a> can be a gentle first step.';
+  const SCREEN_Q = '<div class="ci-q" id="ciScreen">Have you had thoughts of harming yourself or your baby?<div class="row"><button class="btn btn-sm" type="button" data-screen="yes">Yes</button><button class="btn btn-sm" type="button" data-screen="no">No</button></div></div>';
+  let ciHarm = false;
+
+  function goToStep(nextStep) {
+    panes[step].classList.remove('show');
+    step = nextStep;
+    panes[step].classList.add('show');
+    bars.forEach((bar, i) => bar.classList.toggle('on', i <= Math.min(step, 2)));
+    const h = panes[step].querySelector('h3');
+    if (h) {
+      h.tabIndex = -1;
+      h.focus();
+    }
+  }
+
+  $$('#form .opt').forEach(opt => {
+    opt.setAttribute('aria-pressed', String(opt.classList.contains('on')));
+    opt.addEventListener('click', () => {
+      const siblings = [...opt.parentNode.children].filter(x => x.classList.contains('opt'));
+      siblings.forEach(x => {
+        x.classList.remove('on');
+        x.setAttribute('aria-pressed', 'false');
+      });
+      opt.classList.add('on');
+      opt.setAttribute('aria-pressed', 'true');
+
+      if (opt.parentNode === panes[0]) {
+        $('#ciWarn1').hidden = true;
+        const ciNow = $('#ciNow');
+        if (opt.dataset.crisis !== undefined) {
+          ciNow.innerHTML = CRISIS_MSG;
+          ciNow.hidden = false;
+        } else if (/Low|Anxious|overwhelmed/i.test(opt.textContent)) {
+          ciHarm = false;
+          ciNow.innerHTML = SUPPORT_MSG + SCREEN_Q;
+          ciNow.hidden = false;
+        } else {
+          ciNow.hidden = true;
+        }
+      }
+      if (opt.parentNode === panes[1]) {
+        $('#ciWarn2').hidden = true;
+      }
+    });
+  });
+
+  $('#ciNow').addEventListener('click', e => {
+    const b = e.target.closest('[data-screen]');
+    if (!b) return;
+    ciHarm = b.dataset.screen === 'yes';
+    const box = $('#ciScreen');
+    box.innerHTML = ciHarm
+      ? CRISIS_MSG
+      : 'Thank you for telling me. If that changes, Tele-MANAS (14416) is there any time.';
+  });
+
+  $$('#form .next').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (step === 0 && !panes[0].querySelector('.opt.on')) {
+        $('#ciWarn1').hidden = false;
+        return;
+      }
+      if (step === 1 && !panes[1].querySelector('.opt.on')) {
+        $('#ciWarn2').hidden = false;
+        return;
+      }
+      if (step === 2) {
+        const m = panes[0].querySelector('.opt.on');
+        const u = panes[2].querySelector('.opt.on');
+        let msg = '';
+        if ((m && m.dataset.crisis !== undefined) || ciHarm) {
+          msg = CRISIS_MSG;
+        } else if ((m && /Low|Anxious|overwhelmed/i.test(m.textContent)) || (u && /professional/i.test(u.textContent))) {
+          msg = 'It may help to talk with a doctor, a counsellor or <a href="tel:14416">Tele-MANAS (14416)</a>, especially if these feelings have lasted more than two weeks or are getting heavier.';
+        }
+        $('#ciExtra').innerHTML = msg ? `<div class="alertbox">${msg}</div>` : '';
+      }
+      goToStep(step + 1);
+    });
+  });
+
+  $$('#form .prev').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (step > 0) goToStep(step - 1);
+    });
+  });
+
+  $('#resetCheckin').addEventListener('click', () => {
+    ciHarm = false;
+    $$('#form .opt').forEach(o => {
+      o.classList.remove('on');
+      o.setAttribute('aria-pressed', 'false');
+    });
+    const defOpt = panes[2].querySelector('.opt');
+    if (defOpt) {
+      defOpt.classList.add('on');
+      defOpt.setAttribute('aria-pressed', 'true');
+    }
+    $('#ciNow').hidden = true;
+    $('#ciWarn1').hidden = true;
+    $('#ciWarn2').hidden = true;
+    $('#ciExtra').innerHTML = '';
+    goToStep(0);
+  });
+
+  /* 9. Needs Map */
+  const needTips = {
+    'My Body': {
+      tip: 'Note what you have noticed and bring questions or persistent concerns to your healthcare professional.',
+      links: [
+        ['Check the warning signs', 'Know when to get help right away', '#urgent'],
+        ['Ask Nurtura a question', 'Plain-language answers about symptoms and recovery', '#chat'],
+        ['Write down what to ask', 'Keep symptoms and questions for your next visit', '#doctor-notes']
+      ]
+    },
+    'My Mind': {
+      tip: 'Pause, name what you are feeling, and consider reaching out to someone you trust if you need support. Tele-MANAS (14416) is free.',
+      links: [
+        ['Do a quick check-in', 'See how your heart is doing today', '#checkin'],
+        ['Call Tele-MANAS 14416', 'Free mental health support', 'tel:14416'],
+        ['Ask Nurtura a question', 'Talk through what is on your mind', '#chat']
+      ]
+    },
+    'My People': {
+      tip: 'Choose one small task you could ask a trusted person to help with today.',
+      links: [
+        ['Open my support circle', 'Make it easy to ask for practical help', '#support-circle'],
+        ['Read others’ stories', 'Hear from people who have been there', '#community']
+      ]
+    },
+    'My Journey': {
+      tip: 'Write down one question or appointment detail you want to remember.',
+      links: [
+        ['Add to my doctor notes', 'Keep questions you don’t want to forget', '#doctor-notes'],
+        ['Pack my hospital bag', 'A checklist you can tick off at your pace', '#hospital-bag'],
+        ['Set my stage', 'Tailor the tools to where you are', '#journey']
+      ]
+    }
+  };
+
+  function destWhere(href) {
+    if (href.startsWith('tel:')) return 'Phone call';
+    const t = document.getElementById(href.slice(1));
+    const pg = t && t.closest('.page');
+    if (!pg) return '';
+    if (!$('#needs').closest('.page').isSameNode(pg)) {
+      const a = $(`#navLinks a[href="#${pg.id}"]`);
+      return a ? 'Opens ' + a.textContent : '';
+    }
+    return 'Further down';
+  }
+
+  function showNeed(card) {
+    $$('.need-card').forEach(c => {
+      c.classList.remove('active');
+      c.setAttribute('aria-pressed', 'false');
+    });
+    card.classList.add('active');
+    card.setAttribute('aria-pressed', 'true');
+    const name = card.dataset.need;
+    const n = needTips[name];
+    const box = $('#needResult');
+    box.textContent = '';
+    const h = document.createElement('h3');
+    h.textContent = 'A gentle next step for ' + name.replace(/^My /, 'your ').toLowerCase();
+    const p = document.createElement('p');
+    p.className = 'need-tip';
+    p.textContent = n.tip;
+    const ul = document.createElement('ul');
+    ul.className = 'dest-list';
+    n.links.forEach(([label, desc, href]) => {
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+      a.className = 'dest' + (href.startsWith('tel:') ? ' is-call' : '');
+      a.href = href;
+      const txt = document.createElement('span');
+      txt.className = 'dest-text';
+      const b = document.createElement('b');
+      b.textContent = label;
+      const d = document.createElement('span');
+      d.textContent = desc;
+      txt.append(b, d);
+      const w = document.createElement('span');
+      w.className = 'dest-where';
+      w.textContent = destWhere(href);
+      a.append(txt);
+      if (w.textContent) a.append(w);
+      li.append(a);
+      ul.append(li);
+    });
+    box.append(h, p, ul);
+  }
+
+  $$('.need-card').forEach(card => card.addEventListener('click', () => showNeed(card)));
+  showNeed($('.need-card'));
+
+  /* 11. Hospital bag checklist */
+  const BAG = {
+    docs: ['Documents and money', [
+      'Mother and Child Protection (MCP) card or antenatal records',
+      'Scan and test reports, and any prescriptions',
+      'Aadhaar or another photo ID',
+      'Hospital registration or booking papers',
+      'Insurance, PMJAY or health card, if you have one',
+      'Cash and a bank card',
+      'List of important phone numbers'
+    ]],
+    mom: ['For me', [
+      'Loose, comfortable cotton clothes or a front-open gown',
+      'Nursing-friendly tops or bras',
+      'Maternity pads',
+      'Underwear (a few pairs)',
+      'Slippers',
+      'Toiletries, towel and lip balm',
+      'Phone and charger',
+      'Water bottle and light snacks',
+      'Any regular medicines you take',
+      'Spare glasses or contact lenses, if you use them'
+    ]],
+    baby: ['For baby', [
+      'Soft cotton clothes (a few sets)',
+      'Swaddle cloths or a light blanket',
+      'Cap, socks and mittens',
+      'Newborn nappies',
+      'Wipes or soft cloths',
+      'An outfit for going home',
+      'Car seat or a safe way to travel home'
+    ]],
+    partner: ['For my partner or helper', [
+      'Photo ID',
+      'A change of clothes and a towel',
+      'Phone charger or power bank',
+      'Snacks and water',
+      'A list of who to call with news'
+    ]]
+  };
+
+  function bagState() {
+    const st = store.get('bag') || {};
+    return { done: st.done || {}, custom: st.custom || [] };
+  }
+  function saveBag(st) { store.set('bag', st); }
+
+  function renderBag() {
+    const st = bagState();
+    const host = $('#bagGroups');
+    host.innerHTML = '';
+    let total = 0, packed = 0;
+
+    Object.keys(BAG).forEach(g => {
+      const fs = document.createElement('fieldset');
+      fs.className = 'bag-group';
+      const lg = document.createElement('legend');
+      lg.textContent = BAG[g][0];
+      fs.append(lg);
+
+      const items = BAG[g][1].map((t, i) => ({ id: g + ':' + i, t, custom: false }))
+        .concat(st.custom.map((c, i) => ({ id: 'c:' + c.id, t: c.t, custom: true, g: c.g, idx: i }))
+          .filter(c => c.g === g));
+
+      items.forEach(it => {
+        total++;
+        const checked = !!st.done[it.id];
+        if (checked) packed++;
+        const row = document.createElement('div');
+        row.className = 'bag-item';
+        const cb = document.createElement('input');
+        cb.type = 'checkbox';
+        cb.id = 'bag-' + it.id.replace(':', '-');
+        cb.checked = checked;
+        cb.addEventListener('change', () => {
+          const cur = bagState();
+          if (cb.checked) cur.done[it.id] = true; else delete cur.done[it.id];
+          saveBag(cur);
+          renderBag();
+          const again = document.getElementById(cb.id);
+          if (again) again.focus();
+        });
+        const lb = document.createElement('label');
+        lb.htmlFor = cb.id;
+        lb.textContent = it.t;
+        row.append(cb, lb);
+        if (it.custom) {
+          const del = document.createElement('button');
+          del.type = 'button';
+          del.textContent = 'Remove';
+          del.setAttribute('aria-label', 'Remove ' + it.t);
+          del.addEventListener('click', () => {
+            const cur = bagState();
+            cur.custom = cur.custom.filter(c => 'c:' + c.id !== it.id);
+            delete cur.done[it.id];
+            saveBag(cur);
+            renderBag();
+          });
+          row.append(del);
+        }
+        fs.append(row);
+      });
+      host.append(fs);
+    });
+
+    $('#bagProgress').textContent = `${packed} of ${total} packed` + (total && packed === total ? ' — your bag is ready.' : '');
+    $('#bagBar').style.width = total ? Math.round(packed / total * 100) + '%' : '0%';
+  }
+
+  $('#addBag').addEventListener('click', () => {
+    const inp = $('#bagItem');
+    const t = inp.value.trim();
+    if (!t) { inp.focus(); return; }
+    const st = bagState();
+    st.custom.push({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 5), t, g: $('#bagGroup').value });
+    saveBag(st);
+    inp.value = '';
+    renderBag();
+    inp.focus();
+  });
+  $('#bagItem').addEventListener('keydown', e => {
+    if (e.key === 'Enter') { e.preventDefault(); $('#addBag').click(); }
+  });
+  $('#resetBag').addEventListener('click', () => {
+    const st = bagState();
+    st.done = {};
+    saveBag(st);
+    renderBag();
+  });
+  renderBag();
+
+  /* Site design switcher */
+  const THEMES = ['garden', 'sunset', 'ocean', 'blossom', 'twilight'];
+  const PATTERNS = ['none', 'dots', 'stripes', 'patchwork', 'petals'];
+  const dBtn = $('#designBtn'), dPanel = $('#designPanel');
+  function applyDesign(theme, pattern) {
+    const root = document.documentElement;
+    theme = THEMES.includes(theme) ? theme : 'garden';
+    pattern = PATTERNS.includes(pattern) ? pattern : 'none';
+    root.setAttribute('data-theme', theme);
+    root.setAttribute('data-pattern', pattern);
+    $$('#designPanel [data-theme]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.theme === theme)));
+    $$('#designPanel [data-pattern]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.pattern === pattern)));
+  }
+  function designClose(refocus) {
+    dPanel.hidden = true;
+    dBtn.setAttribute('aria-expanded', 'false');
+    if (refocus) dBtn.focus();
+  }
+  dBtn.addEventListener('click', () => {
+    const open = dPanel.hidden;
+    dPanel.hidden = !open;
+    dBtn.setAttribute('aria-expanded', String(open));
+    if (open) { const first = dPanel.querySelector('.opt[aria-pressed="true"]') || dPanel.querySelector('.opt'); if (first) first.focus(); }
+  });
+  $$('#designPanel [data-theme]').forEach(b => b.addEventListener('click', () => {
+    applyDesign(b.dataset.theme, document.documentElement.getAttribute('data-pattern'));
+    store.set('theme', b.dataset.theme);
+  }));
+  $$('#designPanel [data-pattern]').forEach(b => b.addEventListener('click', () => {
+    applyDesign(document.documentElement.getAttribute('data-theme'), b.dataset.pattern);
+    store.set('pattern', b.dataset.pattern);
+  }));
+  $('#designReset').addEventListener('click', () => {
+    applyDesign('garden', 'none');
+    store.set('theme', 'garden');
+    store.set('pattern', 'none');
+  });
+  document.addEventListener('click', e => {
+    if (!dPanel.hidden && !dPanel.contains(e.target) && !dBtn.contains(e.target)) designClose(false);
+  });
+  applyDesign(store.get('theme'), store.get('pattern'));
+
+  /* 10. Support Circle & Doctor Notes Lists */
+  function renderList(key, ul, empty, fmt) {
+    const arr = store.get(key) || [];
+    ul.innerHTML = '';
+    if (!arr.length) {
+      const li = document.createElement('li');
+      li.textContent = empty;
+      ul.append(li);
+      return;
+    }
+    arr.forEach((item, i) => {
+      const li = document.createElement('li');
+      li.textContent = fmt(item) + ' ';
+      const del = document.createElement('button');
+      del.type = 'button';
+      del.textContent = 'Remove';
+      del.setAttribute('aria-label', 'Remove ' + fmt(item));
+      del.addEventListener('click', () => {
+        arr.splice(i, 1);
+        store.set(key, arr);
+        renderList(key, ul, empty, fmt);
+      });
+      li.append(del);
+      ul.append(li);
+    });
+  }
+
+  const hFmt = h => `${h.n} — ${h.t}`;
+  const qFmt = q => q;
+  const hEmpty = 'Your support circle will appear here.';
+  const qEmpty = 'Your appointment questions will appear here.';
+
+  $('#addHelper').addEventListener('click', () => {
+    const n = $('#helperName').value.trim();
+    if (!n) {
+      $('#helperName').focus();
+      return;
+    }
+    const arr = store.get('helpers') || [];
+    arr.push({ n, t: $('#helperTask').value });
+    store.set('helpers', arr);
+    $('#helperName').value = '';
+    renderList('helpers', $('#helperList'), hEmpty, hFmt);
+  });
+
+  $('#addQuestion').addEventListener('click', () => {
+    const v = $('#doctorQuestion').value.trim();
+    if (!v) {
+      $('#doctorQuestion').focus();
+      return;
+    }
+    const arr = store.get('questions') || [];
+    arr.push(v);
+    store.set('questions', arr);
+    $('#doctorQuestion').value = '';
+    renderList('questions', $('#questionList'), qEmpty, qFmt);
+  });
+
+  renderList('helpers', $('#helperList'), hEmpty, hFmt);
+  renderList('questions', $('#questionList'), qEmpty, qFmt);
+
+  /* 11. Community Circle Tabs, Persisted Reactions & Stronger PII Gate */
+  $$('.circle-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      $$('.circle-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      $$('.community-post').forEach(post => {
+        post.style.display = (tab.dataset.circle === 'all' || post.dataset.circle === tab.dataset.circle) ? 'flex' : 'none';
+      });
+    });
+  });
+
+  const savedLikes = store.get('likes') || {};
+  $$('.support-reaction').forEach(btn => {
+    const pid = btn.dataset.post;
+    const span = btn.querySelector('span');
+    let on = Boolean(savedLikes[pid]);
+    if (on) {
+      span.textContent = String(Number(span.textContent) + 1);
+      btn.firstChild.textContent = '♥ Support sent ';
+      btn.setAttribute('aria-pressed', 'true');
+    }
+    btn.addEventListener('click', () => {
+      on = !on;
+      savedLikes[pid] = on;
+      store.set('likes', savedLikes);
+      span.textContent = String(Number(span.textContent) + (on ? 1 : -1));
+      btn.firstChild.textContent = on ? '♥ Support sent ' : '♡ Send support ';
+      btn.setAttribute('aria-pressed', String(on));
+    });
+  });
+
+  $('#submitCommunity').addEventListener('click', () => {
+    const nick = $('#communityNickname').value.trim();
+    const body = $('#communityText').value.trim();
+    const joined = `${nick} ${body}`;
+    const piiPattern = /([\w.+-]+@[\w.-]+\.[A-Za-z]{2,})|([\w.+-]+\s*(?:\[?at\]?|\(at\))\s*[\w.-]+\s*(?:\[?dot\]?|\(dot\))\s*[A-Za-z]{2,})|((?:\+?\d[\d .()-]{6,}\d))|(@[A-Za-z0-9_]{2,})|(https?:\/\/|www\.)/i;
+    const status = $('#communityStatus');
+
+    if (!nick || !body) {
+      status.textContent = 'Please add a nickname and a short post first.';
+      return;
+    }
+    if (piiPattern.test(joined)) {
+      status.textContent = 'Please remove possible contact details, handles, links or identifying numbers before trying again.';
+      return;
+    }
+    if (!$('#communityAgree').checked) {
+      status.textContent = 'Please confirm that you have checked the post for identifying information.';
+      return;
+    }
+    status.textContent = 'Thanks! Your sample post passed the basic demo check and is marked “awaiting moderator review”. It has NOT been published or shared. A real service would need robust moderation and secure backend systems.';
+    $('#communityText').value = '';
+    $('#communityNickname').value = '';
+    $('#communityAgree').checked = false;
+  });
+
+  /* 12. Unified Resource & FAQ Search */
+  $('#q').addEventListener('input', e => {
+    const v = e.target.value.trim().toLowerCase();
+    let visibleCount = 0;
+
+    $$('.hl').forEach(card => {
+      const match = !v || card.textContent.toLowerCase().includes(v) || card.dataset.k.includes(v);
+      card.style.display = match ? 'flex' : 'none';
+      if (match) visibleCount++;
+    });
+
+    $$('#faqList details').forEach(det => {
+      const match = !v || det.textContent.toLowerCase().includes(v) || det.dataset.k.includes(v);
+      det.style.display = match ? 'block' : 'none';
+      if (match && v) det.open = true;
+      if (match) visibleCount++;
+    });
+
+    $('#searchEmpty').hidden = visibleCount > 0;
+  });
+
+  /* 13. Download Checklist & Clear Saved Data */
+  $('#dl').addEventListener('click', () => {
+    const text = [
+      'NURTURA — GENTLE CARE CHECKLIST',
+      '',
+      '[ ] Make time for a meal and water',
+      '[ ] Keep track of questions for your next health appointment',
+      '[ ] Ask a trusted person for practical support',
+      '[ ] Make space for rest when possible',
+      '[ ] Check in with how you are feeling',
+      '[ ] Contact a qualified professional about symptoms or concerns',
+      '',
+      'Urgent help (India): Emergency 112 · Ambulance 108 · Free ambulance for pregnant women and newborns 108 (Karnataka) or 102 · Tele-MANAS 14416 · Women Helpline 181 · Childline 1098 · Karnataka health advice line 104',
+      'This checklist is general information, not medical advice.'
+    ].join('\n');
+
+    const a = document.createElement('a');
+    a.href = 'data:text/plain;charset=utf-8,' + encodeURIComponent(text);
+    a.download = 'nurtura-care-checklist.txt';
+    a.click();
+  });
+
+  $('#clearData').addEventListener('click', () => {
+    if (confirm('Erase everything Nurtura saved on this device?')) {
+      store.clearAll();
+      location.reload();
+    }
+  });
+
+  /* 14. Restore Saved Stage & Due Date */
+  const savedStage = store.get('stage') || 'Pregnancy';
+  applyStage(savedStage, false);
+
+  const savedDue = store.get('due');
+  if (savedDue) {
+    $('#dueDate').value = savedDue;
+    showWeek();
+  }
+  goTo(location.hash || '#page-home', false);
+})();
+</script>
+</body>
+</html>
